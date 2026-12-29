@@ -169,6 +169,92 @@ select.sm{border:1px solid var(--line);border-radius:3px;font:11px "Segoe UI",sa
 footer{margin:26px 0 30px;padding:14px 16px;font-size:12px;color:var(--ink2);line-height:1.65}
 footer h3{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
 footer b{color:var(--ink)}
+/* ---------- layout compacto: mostrar o máximo sem rolar ---------- */
+body.embed .wrap{padding:0 18px;max-width:none}
+.topo{display:none}
+body.embed .topo{display:flex;align-items:flex-end;gap:22px;border-bottom:1px solid var(--line);padding-top:8px}
+.topo .ttl2{font:400 19px var(--serif);padding-bottom:7px;white-space:nowrap}
+.topo .ttl2 small{font:600 9.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dk);display:block}
+.topo .me{margin-left:auto;font-size:11px;color:var(--ink3);padding-bottom:9px;white-space:nowrap}
+body.embed .subtabs{display:flex;margin:0;border:0}
+.subtabs .tab{padding:7px 13px;white-space:nowrap}
+body.embed .topo{flex-wrap:wrap;row-gap:0}
+.filters{margin:8px 0;padding:6px 10px}
+.frow{gap:10px;align-items:center}
+.fld{display:flex;align-items:center;gap:6px}
+.fld label{margin:0}
+.fld input[type=text]{padding:4px 8px;width:190px}
+.ms>button{min-width:120px;padding:4px 24px 4px 8px}
+.btn{padding:4px 10px}
+.chips{margin-top:0}.chips:empty{display:none}
+.sec{font-size:16px;margin:16px 0 8px}
+.strip{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.st{flex:1 1 140px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--c,var(--navy2));border-radius:var(--r);padding:5px 10px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;min-height:50px}
+.st:hover{border-color:var(--gold);border-top-color:var(--c,var(--navy2))}
+.st .l{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.st b{font:500 19px/1.15 var(--mono);letter-spacing:-.02em}
+.st small{font-size:10.5px;color:var(--ink2);line-height:1.2}
+.st.medias{flex:2 1 300px;cursor:default}.st.medias div{margin-top:3px}
+.tw-main{max-height:calc(100vh - 175px)}
+body:not(.embed) .tw-main{max-height:calc(100vh - 260px)}
+table.cpt th{padding:5px 6px;font-size:9px;vertical-align:bottom}
+table.cpt td{padding:2px 6px;font-size:12px}
+table.cpt .av{width:22px;height:22px;font-size:8.5px}
+table.cpt .who{gap:6px}
+table.cpt .nm{font-size:11.5px;white-space:nowrap}
+table.cpt .tag{font-size:9.5px;padding:0 5px;margin-left:4px;white-space:nowrap}
+#tS2 td:first-child,#tS2 th:first-child,#tFb td:first-child,#tFb th:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line2)}
+#tS2 th:first-child,#tFb th:first-child{z-index:4;background:var(--paper2)!important}
+#tS2 tfoot td:first-child{z-index:4;background:var(--paper2)}
+tr.row:hover td:first-child{background:#FAF8F5}
+table.cpt td.cg{max-width:165px;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--ink2)}
+table.cpt td.cg span{color:var(--ink3)}
+table.cpt td.fx{font-size:11px;color:var(--ink2)}
+table.cpt tfoot td{position:sticky;bottom:0;background:var(--paper2);border-top:1.5px solid var(--line);padding:5px 6px;font-size:11.5px;z-index:2}
+th.mth{min-width:62px}th.mth div{margin-top:3px}
+th.mth select.med{font-size:10px;width:60px}
+.rlab{font-size:8.5px;color:var(--gold-dk);margin-top:6px;font-weight:600}
+select.med{width:60px;padding:1px;font-size:10.5px}
+.nao{color:var(--ink3);font-weight:700;font-size:15px;cursor:help}
+td.fbcell{min-width:0;vertical-align:middle;padding:2px 6px}
+.fbw{display:flex;gap:6px;align-items:center}
+.fbk{width:230px;min-height:24px;height:24px;padding:3px 7px;font-size:12px;line-height:1.35;resize:none;overflow:hidden;transition:height .12s}
+.fbk:focus{height:86px;overflow:auto;resize:vertical}
+.fbst{font-size:10px;line-height:1.2;width:105px;max-width:105px;margin:0;color:var(--ink3)}
+.fbro{max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.fbcount{font-size:11px;color:var(--ink3)}
+.cols{height:140px}
+.pnl{padding:10px 12px}
+footer{margin:16px 0 20px;padding:10px 14px;font-size:11.5px}
+/* feedback 1º semestre em lista */
+.pl{display:inline-flex;align-items:baseline;gap:3px;border-radius:3px;padding:0 5px;margin:1px 3px 1px 0;font-size:9.5px;font-weight:600;color:var(--ink3);background:#F3F1ED;white-space:nowrap}
+.pl b{font-size:11px;color:inherit}
+.pl.v4{background:#E4ECE6;color:var(--ok)}.pl.v3{background:#E2EAF1;color:var(--nf)}.pl.v2{background:#F4ECD3;color:var(--accent)}.pl.v1{background:#F5E2DC;color:var(--late)}
+td.pls{white-space:nowrap}
+.tp{font-size:8.5px;font-weight:700;color:#fff;background:var(--navy3);border-radius:2px;padding:0 3px;margin-right:4px}
+#tFb td.cg{max-width:135px}
+td.txtc{max-width:380px;position:relative;padding-right:18px!important}
+.clip{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;line-height:1.3}
+.clip.rt{color:var(--ink3)}
+.exp{position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:11px}
+tr.fbrow{cursor:pointer}tr.fbrow.ab td{background:#FBF7EC;border-bottom:0}
+tr.det td{background:#FBF7EC;padding:4px 10px 10px 40px!important;white-space:normal}
+.detg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 16px}
+.detg .k{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.detg p{white-space:pre-wrap;font-size:12px}
+/* quadro de colaboradores */
+.qbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-size:11.5px;color:var(--ink2)}
+.qbar label{display:flex;gap:6px;align-items:center;font-weight:600;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.qbar select{border:1px solid var(--line);border-radius:3px;padding:3px 6px;font:12px var(--sans);text-transform:none;letter-spacing:0;color:var(--ink)}
+.qnote{color:var(--ink3);font-size:11px}
+.qgrid{display:grid;grid-template-columns:minmax(520px,1.1fr) 1fr;gap:8px}
+@media(max-width:1100px){.qgrid{grid-template-columns:1fr}}
+.qcols{height:220px}
+.qcols .qd{font-size:9.5px;color:var(--ink3);margin-bottom:3px;white-space:nowrap}.qcols .qd.on{color:var(--late);font-weight:700}
+td.clk{cursor:pointer}td.clk:hover{background:#F4EFDF!important}
+td sup{color:var(--late);font-size:9px;margin-left:2px}
+.tbar{display:inline-block;width:46px;height:6px;background:#F1ECE4;border-radius:3px;margin-right:6px;vertical-align:middle;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--late)}
 .hide{display:none!important}
 @media print{
   header .tabs,header .meta button,.filters,.noprint,#tip,#toast{display:none!important}
@@ -187,6 +273,7 @@ footer b{color:var(--ink)}
     </div>
     <div class="tabs hide" id="tabs">
       <button class="tab on" data-tab="s2">PLR 2º semestre</button>
+      <button class="tab" data-tab="qd">Quadro de colaboradores</button>
       <button class="tab" data-tab="fb">Feedback 1º semestre</button>
       <button class="tab" data-tab="s1">PLR 1º semestre · fechado</button>
     </div>
@@ -206,21 +293,22 @@ footer b{color:var(--ink)}
   </div>
 
   <div id="main" class="hide">
-    <div class="subtabs" id="subtabs"></div>
+    <div class="topo"><div class="ttl2"><small>Logística · 2026</small>PLR e quadro de pessoas</div><div class="subtabs" id="subtabs"></div><div class="me" id="me"></div></div>
     <div class="card filters">
       <div class="frow">
         <div class="fld"><label>Colaborador</label><input type="text" id="fBusca" placeholder="nome ou matrícula"></div>
         <div class="fld"><label>Setor</label><div class="ms" id="msSetor"></div></div>
-        <div class="fld"><label>Situação</label><div class="ms" id="msSit"></div></div>
+        <div class="fld tab-nqd"><label>Situação</label><div class="ms" id="msSit"></div></div>
         <div class="fld tab-s2"><label>Medalha</label><div class="ms" id="msMed"></div></div>
         <div class="fld tab-fb"><label>Feedback</label><div class="ms" id="msFb"></div></div>
         <div class="fld"><button class="btn" id="bLimpar">Limpar filtros</button></div>
+        <div class="chips" id="chips"></div>
         <div class="fld" style="margin-left:auto"><button class="btn" id="bCsv">Exportar CSV</button> <button class="btn" onclick="print()">Imprimir</button></div>
       </div>
-      <div class="chips" id="chips"></div>
     </div>
 
     <section id="v-s2"></section>
+    <section id="v-qd" class="hide"></section>
     <section id="v-fb" class="hide"></section>
     <section id="v-s1" class="hide"></section>
 
@@ -231,6 +319,7 @@ footer b{color:var(--ink)}
       <p><b>Faixa dos novos integrantes.</b> Quem não foi avaliado no 1º semestre recebe a faixa dos já avaliados com cargo e salário equivalentes. Os nove incluídos (aprendizes, ajudantes, operador de empilhadeira e auxiliar de limpeza) ficaram na <b>faixa operacional: Bronze R$ 150 · Prata R$ 200 · Ouro R$ 250</b>, a faixa dos salários de R$ 1.621 a R$ 3.774 no 1º semestre. A faixa pode ser ajustada no detalhe do colaborador.</p>
       <p><b>% do teto</b> = total pago ÷ (6 × valor da medalha Ouro), como no 1º semestre. <b>% salário</b> = total pago ÷ salário atual, só para quem tem permissão de ver salário.</p>
       <p><b>Situação.</b> <b>Efetivo</b>, <b>Afastado</b> (com início e fim) ou <b>Desligado</b> (com data). Alterar a situação recalcula os meses que contam. O 1º semestre está <b>fechado</b> e aparece só para consulta.</p>
+      <p><b>Quadro de colaboradores.</b> <b>Dias de atividade no mês</b> = dias entre a admissão (ou o dia 1) e o desligamento (ou o último dia do mês), descontados os dias afastado. <b>Efetivo do mês</b> = quem teve <b>mais de 15 dias de atividade</b> no mês. <b>Ativos no mês</b> = quem trabalhou ao menos um dia. <b>Admissões</b> e <b>Desligados</b> = datas de admissão e desligamento dentro do mês. <b>Turnover</b> do mês = desligados ÷ efetivo do mês (ou, na outra opção, a média de admissões e desligados ÷ efetivo). Turnover do período = desligados do período ÷ efetivo médio do período. A base contém as pessoas cadastradas no Nine Box: quem saiu antes de entrar no cadastro não aparece nos meses antigos.</p>
     </footer>
   </div>
 </div>
@@ -323,7 +412,7 @@ function sair(){ sessionStorage.removeItem(SES_KEY); SES=null; location.reload()
 let PERFIL = null, AVAL = null, PESSOAS = [], SAL = {}, PC = null, S1 = {}, S2 = null, FOTOS = {}, ATUALIZADO = null;
 let TAB = 's2';
 const F = {busca:'', setor:new Set(), sit:new Set(), med:new Set(), fb:new Set()};
-const SORT = {s2:{k:'nome',d:1}, s1:{k:'nome',d:1}};
+const SORT = {s2:{k:'nome',d:1}, s1:{k:'nome',d:1}, fb:{k:'nome',d:1}};
 
 const podePlr = () => PERFIL && (PERFIL.ver_plr || PERFIL.ver_salario);
 const editaPlr = () => PERFIL && PERFIL.ver_salario && PERFIL.pode_editar;
@@ -350,6 +439,8 @@ async function carregar(){
     FOTOS = {}; Object.entries(por.fotos.dados.imagens).forEach(([k,v]) => FOTOS[norm(k)] = v);
   }
 }
+/* avaliação do 1º semestre: só conta se tem nota, texto ou feedback (os incluídos depois têm um registro vazio) */
+function hS1(p){ const h = (p.hist||{})['2026-S1']; return h && (h.nb || h.gt || h.pot || h.ev || h.fbFeito) ? h : null; }
 function s2De(id){ return S2 ? (S2.pessoas||[]).find(x => x.id===id) : null; }
 function aplicarCiclo(c){ if(c){ S2 = c; if(PC) PC.ciclos[CICLO] = c; } }
 
@@ -380,7 +471,7 @@ function montarFiltros(manterAberto){
   const op = opcoes(), chips = [];
   if(F.busca) chips.push(['busca', null, 'Busca: '+F.busca]);
   ['setor','sit','med','fb'].forEach(k => {
-    if((k==='med' && TAB!=='s2') || (k==='fb' && TAB!=='fb')) return;
+    if((k==='med' && TAB!=='s2') || (k==='fb' && TAB!=='fb') || (k==='sit' && TAB==='qd')) return;
     F[k].forEach(v => chips.push([k, v, (op[k].find(o=>o[0]===v)||[v,v])[1]]));
   });
   $('#chips').innerHTML = chips.map(c => `<span class="chip">${esc(c[2])}<b data-k="${c[0]}" data-v="${esc(c[1]||'')}">×</b></span>`).join('');
@@ -390,11 +481,12 @@ function montarFiltros(manterAberto){
   });
   document.querySelectorAll('.tab-s2').forEach(e => e.classList.toggle('hide', TAB!=='s2'));
   document.querySelectorAll('.tab-fb').forEach(e => e.classList.toggle('hide', TAB!=='fb'));
+  document.querySelectorAll('.tab-nqd').forEach(e => e.classList.toggle('hide', TAB==='qd'));
 }
 function passa(p){
   if(F.busca){ const b = norm(F.busca); if(!norm(p.nome).includes(b) && !String(p.matricula||'').includes(F.busca.trim())) return false; }
   if(F.setor.size && !F.setor.has(p.setor)) return false;
-  if(F.sit.size && !F.sit.has(p.situacao)) return false;
+  if(F.sit.size && TAB!=='qd' && !F.sit.has(p.situacao)) return false;
   if(TAB==='s2' && F.med.size){
     const x = s2De(p.id); if(!x) return false;
     const ok = [...F.med].some(m => m==='pend' ? x.conta.some((c,i)=>c && !x.medMes[i])
@@ -402,7 +494,7 @@ function passa(p){
     if(!ok) return false;
   }
   if(TAB==='fb' && F.fb.size){
-    const h = (p.hist||{})['2026-S1'];
+    const h = hS1(p);
     const st = !h ? 'novo' : (h.fbFeito ? 'sim' : 'nao');
     if(!F.fb.has(st)) return false;
   }
@@ -440,12 +532,14 @@ function faixas(){
 /* ====================== render: PLR 2º semestre ====================== */
 const avatar = p => { const f = FOTOS[norm(p.nome)]; return `<div class="av">${f?`<img src="${f}" alt="">`:esc(ini(p.nome))}</div>`; };
 const tagSit = p => `<span class="tag t-${p.situacao}">${p.situacao}${p.situacao==='Desligado'&&p.desligEm?' '+dBr(p.desligEm):''}</span>`;
+/* na lista, só marca quem NÃO está efetivo: menos ruído, mesma informação */
+const sitMini = p => p.situacao==='Efetivo' ? '' : `<span class="tag t-${p.situacao}">${p.situacao==='Desligado'?'Desl. '+dBr(p.desligEm).slice(0,5):'Afastado'}</span>`;
 function selMed(cls, val, attrs, dis){
   return `<select class="med ${cls} ${val||''}" ${attrs} ${dis?'disabled':''}><option value="">—</option>${MEDS.map(m=>`<option ${val===m?'selected':''}>${m}</option>`).join('')}</select>`;
 }
 function renderS2(){
   const v = $('#v-s2');
-  if(!podePlr()){ v.innerHTML = '<div class="aviso">Seu perfil não tem acesso aos valores de PLR. A aba de Feedback do 1º semestre continua disponível.</div>'; return; }
+  if(!podePlr()){ v.innerHTML = '<div class="aviso">Seu perfil não tem acesso aos valores de PLR. As abas de Quadro e de Feedback do 1º semestre continuam disponíveis.</div>'; return; }
   if(!S2){ v.innerHTML = '<div class="aviso">O ciclo de PLR do 2º semestre ainda não foi aberto no banco (documento plr_ciclos).</div>'; return; }
   const L = PESSOAS.filter(passa).map(linhaS2);
   const ord = SORT.s2, get = {nome:r=>r.p.nome, cargo:r=>r.p.cargo, setor:r=>r.p.setor, sal:r=>r.sal||0, faixa:r=>+r.x.medVal.Ouro, mDes:r=>r.mDes, tDes:r=>r.tDes, tRede:r=>r.tRede, total:r=>r.total, pSal:r=>r.pSal||0, pTeto:r=>r.pTeto, sit:r=>r.p.situacao, fb:r=>r.x.feedback||''};
@@ -453,35 +547,56 @@ function renderS2(){
   const tot = k => soma(L.map(r=>r[k]));
   const tDes = tot('tDes'), tRede = tot('tRede'), total = tDes+tRede, teto = tot('teto');
   const nSit = s => L.filter(r=>r.p.situacao===s).length;
-  const pend = tot('pend');
+  const pend = tot('pend'), nFb = L.filter(r=>r.x.feedback).length;
   const mesDes = MESES_S2.map((m,i)=>soma(L.map(r=>r.x.des[i]))), mesRede = MESES_S2.map((m,i)=>soma(L.map(r=>r.x.rede[i])));
   const mx = Math.max(1,...mesDes.map((d,i)=>d+mesRede[i]));
   const dist = MEDS.map(m => ({m, n: soma(L.map(r=>r.x.medMes.filter((md,i)=>md===m && r.x.conta[i]).length))}));
   const nMesConta = tot('mConta'), mxD = Math.max(1, nMesConta);
   const rede = S2.redeMes || [];
   const ed = editaPlr();
+  const arrow = k => SORT.s2.k===k ? (SORT.s2.d>0?' ▲':' ▼') : '';
 
   v.innerHTML = `
-  <div class="sec">Grandes números · ${L.length} colaboradores no filtro</div>
-  <div class="clusters">
-    <div class="cluster"><h4>Quadro <span>${L.length} pessoas</span></h4><div class="kpis">
-      <div class="kpi" data-k="todos"><div class="l">Colaboradores</div><div class="v">${L.length}</div><div class="s">${nSit('Efetivo')} efetivos · ${nSit('Afastado')} afastados · ${nSit('Desligado')} desligados</div></div>
-      <div class="kpi" data-k="desl" style="border-top-color:var(--late)"><div class="l">Desligados</div><div class="v">${nSit('Desligado')}</div><div class="s">recebem só os meses trabalhados até o dia 15</div></div>
-      <div class="kpi" data-k="pend" style="border-top-color:var(--sand)"><div class="l">Meses sem medalha</div><div class="v">${pend}</div><div class="s">de ${nMesConta} meses que contam</div></div>
-    </div></div>
-    <div class="cluster"><h4>PLR 2º semestre <span>${brl(total)} · ${pct(teto?total/teto:0)} do teto</span></h4><div class="kpis">
-      <div class="kpi" data-k="des"><div class="l">Desempenho · 40%</div><div class="v m">${brl(tDes)}</div><div class="s">${pct(total?tDes/total:0)} do total</div></div>
-      <div class="kpi" data-k="rede" style="border-top-color:var(--nf)"><div class="l">Rede · 60%</div><div class="v m">${brl(tRede)}</div><div class="s">${pct(total?tRede/total:0)} do total · ${rede.filter(Boolean).length} de 6 meses com medalha</div></div>
-      <div class="kpi" data-k="total" style="border-top-color:var(--ok)"><div class="l">Total da PLR</div><div class="v m">${brl(total)}</div><div class="s">teto ${brl(teto)} (6 × Ouro)</div></div>
-    </div></div>
+  <div class="strip">
+    <div class="st" data-k="todos"><span class="l">Colaboradores</span><b>${L.length}</b><small>${nSit('Efetivo')} efetivos · ${nSit('Afastado')} afastados · ${nSit('Desligado')} desligados</small></div>
+    <div class="st" data-k="pend" style="--c:var(--gold)"><span class="l">Meses sem medalha</span><b>${pend}</b><small>de ${nMesConta} que contam</small></div>
+    <div class="st" data-k="des"><span class="l">Desempenho 40%</span><b>${brl(tDes)}</b></div>
+    <div class="st" data-k="rede" style="--c:var(--nf)"><span class="l">Rede 60%</span><b>${brl(tRede)}</b><small>${rede.filter(Boolean).length} de 6 meses com medalha</small></div>
+    <div class="st" data-k="total" style="--c:var(--ok)"><span class="l">Total PLR 2º semestre</span><b>${brl(total)}</b><small>${pct(teto?total/teto:0)} do teto de ${brl(teto)}</small></div>
+    <div class="st" data-k="fbk" style="--c:var(--pers)"><span class="l">Feedback</span><b id="nFb">${nFb} / ${L.length}</b><small>registrados</small></div>
   </div>
+  <div class="card"><div class="tw tw-main"><table id="tS2" class="cpt"><thead><tr>
+    <th data-s="nome">Colaborador${arrow('nome')}</th><th data-s="cargo">Cargo · setor${arrow('cargo')}</th>
+    ${verSal()?`<th data-s="sal" class="n">Salário${arrow('sal')}</th>`:''}
+    <th data-s="faixa" class="n" title="Valor da medalha Bronze / Prata / Ouro">Faixa B/P/O${arrow('faixa')}<div class="rlab">medalha da rede ›</div></th>
+    ${MESES_S2.map((m,i)=>`<th class="c mth">${m}<div>${selMed('', rede[i], `data-rede="${i}" data-tip="Medalha da rede em ${m}: vale 60% na faixa de cada um · ${brl(mesRede[i])} no mês"`, !ed)}</div></th>`).join('')}
+    ${ed?'<th class="c">Todos</th>':''}
+    <th data-s="tDes" class="n">Des${arrow('tDes')}</th><th data-s="tRede" class="n">Rede${arrow('tRede')}</th><th data-s="total" class="n">Total${arrow('total')}</th>
+    ${verSal()?`<th data-s="pSal" class="n">% sal.${arrow('pSal')}</th>`:''}<th data-s="pTeto" class="n">% teto${arrow('pTeto')}</th>
+    <th data-s="fb">Feedback PLR 2º semestre${arrow('fb')}</th>
+  </tr></thead><tbody>
+  ${L.map(r=>`<tr class="row" data-id="${r.p.id}">
+    <td><div class="who" data-pessoa="${r.p.id}">${avatar(r.p)}<span class="nm">${esc(r.p.nome)}</span>${sitMini(r.p)}${r.x.faixaRef&&!S1[r.p.id]?'<span class="tag t-pend" data-tip="'+esc(r.x.faixaRef)+'">novo</span>':''}</div></td>
+    <td class="cg" title="${esc(r.p.cargo)}">${esc(r.p.cargo)}<span> · ${esc(SETOR_NOME[r.p.setor]||r.p.setor)}</span></td>
+    ${verSal()?`<td class="n mono">${r.sal?brl(r.sal):'—'}</td>`:''}
+    <td class="n mono fx">${r.x.medVal.Bronze}/${r.x.medVal.Prata}/${r.x.medVal.Ouro}</td>
+    ${MESES_S2.map((m,i)=> r.x.conta[i]
+      ? `<td class="c">${selMed('', r.x.medMes[i], `data-med-id="${r.p.id}" data-mes="${i}" data-tip="${m}: Des ${brl2(r.x.des[i])} · Rede ${brl2(r.x.rede[i])}"`, !ed)}</td>`
+      : `<td class="c"><span class="nao" data-tip="${esc(motivoMes(r.p,i))}">·</span></td>`).join('')}
+    ${ed?`<td class="c"><select class="sm" data-todos="${r.p.id}"><option value="">aplicar…</option>${MEDS.map(m=>`<option>${m}</option>`).join('')}<option value="__limpa">limpar</option></select></td>`:''}
+    <td class="n mono">${brl(r.tDes)}</td><td class="n mono">${brl(r.tRede)}</td><td class="n mono"><b>${brl(r.total)}</b></td>
+    ${verSal()?`<td class="n mono">${r.pSal==null?'—':pct(r.pSal)}</td>`:''}<td class="n mono">${pct(r.pTeto)}</td>
+    <td class="fbcell">${ed
+      ? `<div class="fbw"><textarea class="fbk" rows="1" data-fb="${r.p.id}" placeholder="Digite o feedback…" maxlength="4000">${esc(r.x.feedback||'')}</textarea><span class="fbst" id="fbst-${r.p.id}">${fbStatus(r.x)}</span></div>`
+      : `<div class="fbro" title="${esc(r.x.feedback||'')}">${r.x.feedback?esc(r.x.feedback):'<span style="color:var(--ink3)">—</span>'}</div>`}</td>
+  </tr>`).join('')}
+  </tbody><tfoot><tr><td colspan="${2+(verSal()?1:0)+1}"><b>Total · ${L.length} colaboradores</b></td>
+    ${MESES_S2.map((m,i)=>`<td class="c mono">${brl(mesDes[i]+mesRede[i])}</td>`).join('')}${ed?'<td></td>':''}
+    <td class="n mono"><b>${brl(tDes)}</b></td><td class="n mono"><b>${brl(tRede)}</b></td><td class="n mono"><b>${brl(total)}</b></td>${verSal()?'<td></td>':''}<td class="n mono">${pct(teto?total/teto:0)}</td>
+    <td class="fbcount">${nFb} de ${L.length} com feedback</td></tr></tfoot></table></div></div>
 
-  <div class="sec">Medalha da rede por mês</div>
-  <div class="card pnl"><div class="sub" style="margin-top:0">A medalha que a rede atingiu no mês. Vale 60% do valor dessa medalha na faixa de cada colaborador. ${ed?'Altere aqui e todo o quadro é recalculado.':''}</div>
-    <div class="rede">${MESES_S2.map((m,i)=>`<div class="m"><div class="n">${m}</div>${selMed('', rede[i], `data-rede="${i}"`, !ed)}<div class="x">${brl(mesRede[i])} no mês</div></div>`).join('')}</div>
-  </div>
-
-  <div class="grid" style="margin-top:12px">
+  <div class="sec">Gráficos do semestre</div>
+  <div class="grid">
     <div class="card pnl"><h3>PLR por mês</h3><div class="sub">Desempenho + Rede, quadro filtrado</div>
       <div class="cols">${MESES_S2.map((m,i)=>{ const t=mesDes[i]+mesRede[i];
         return `<div class="col" data-mes="${i}" data-tip="${m}: Desempenho ${brl(mesDes[i])} · Rede ${brl(mesRede[i])}"><div class="vt">${brl(t)}</div>
@@ -490,54 +605,25 @@ function renderS2(){
     </div>
     <div class="card pnl"><h3>Medalhas lançadas</h3><div class="sub">Em meses que contam · ${nMesConta} meses no quadro filtrado</div>
       ${dist.map(d=>`<div class="bar" data-med="${d.m}"><div class="lb">${d.m}</div><div class="tr"><div class="fl" style="width:${100*d.n/mxD}%;background:var(--${d.m.toLowerCase()})">${100*d.n/mxD>26?d.n:''}</div></div><div class="vv">${d.n} · ${pct(d.n/mxD)}</div></div>`).join('')}
-      <div class="bar" data-med="pend"><div class="lb">Sem medalha</div><div class="tr"><div class="fl" style="width:${100*pend/mxD}%;background:var(--sand)">${100*pend/mxD>26?pend:''}</div></div><div class="vv">${pend} · ${pct(pend/mxD)}</div></div>
+      <div class="bar" data-med="pend"><div class="lb">Sem medalha</div><div class="tr"><div class="fl" style="width:${100*pend/mxD}%;background:var(--sand);color:var(--ink)">${100*pend/mxD>26?pend:''}</div></div><div class="vv">${pend} · ${pct(pend/mxD)}</div></div>
     </div>
     <div class="card pnl"><h3>Faixas de medalha</h3><div class="sub">Praticadas no 1º semestre · base para os novos integrantes</div>
-      <table><thead><tr><th>Bronze</th><th>Prata</th><th>Ouro</th><th class="n">Pessoas S1</th><th class="n">Salários</th></tr></thead><tbody>
+      <table class="cpt"><thead><tr><th>Bronze</th><th>Prata</th><th>Ouro</th><th class="n">Pessoas S1</th><th class="n">Salários</th></tr></thead><tbody>
       ${faixas().map(f=>`<tr><td><span class="tag t-Bronze">${brl(f.mv.Bronze)}</span></td><td><span class="tag t-Prata">${brl(f.mv.Prata)}</span></td><td><span class="tag t-Ouro">${brl(f.mv.Ouro)}</span></td><td class="n">${f.n}</td><td class="n" data-tip="${esc([...f.cargos].join(' · '))}">${verSal()&&f.sal.length?brl(Math.min(...f.sal))+' a '+brl(Math.max(...f.sal)):'—'}</td></tr>`).join('')}
       </tbody></table>
     </div>
-  </div>
+  </div>`;
 
-  <div class="sec">Memória de cálculo por colaborador · 2º semestre</div>
-  <div class="card"><div class="tw"><table id="tS2"><thead><tr>
-    <th data-s="nome">Colaborador</th><th data-s="cargo">Cargo</th><th data-s="setor">Setor</th>
-    ${verSal()?'<th data-s="sal" class="n">Salário</th>':''}<th data-s="faixa">Faixa B / P / O</th>
-    ${MESES_S2.map(m=>`<th class="c">${m}</th>`).join('')}${ed?'<th class="c">Todos</th>':''}
-    <th data-s="mDes" class="n">Meses Des</th><th data-s="tDes" class="n">Total Des</th><th data-s="tRede" class="n">Total Rede</th><th data-s="total" class="n">Total 2ºS</th>
-    ${verSal()?'<th data-s="pSal" class="n">% salário</th>':''}<th data-s="pTeto" class="n">% do teto</th>
-    <th data-s="fb">Feedback PLR 2º semestre</th>
-  </tr></thead><tbody>
-  ${L.map(r=>`<tr class="row" data-id="${r.p.id}">
-    <td><div class="who" data-pessoa="${r.p.id}">${avatar(r.p)}<div><div class="nm">${esc(r.p.nome)}</div><div>${tagSit(r.p)}${r.x.faixaRef&&!S1[r.p.id]?' <span class="tag t-pend" data-tip="'+esc(r.x.faixaRef)+'">novo</span>':''}</div></div></div></td>
-    <td style="color:var(--ink2);font-size:12px">${esc(r.p.cargo)}</td><td style="font-size:12px">${esc(SETOR_NOME[r.p.setor]||r.p.setor)}</td>
-    ${verSal()?`<td class="n mono">${r.sal?brl(r.sal):'—'}</td>`:''}
-    <td class="mono" style="font-size:11.5px">${r.x.medVal.Bronze} / ${r.x.medVal.Prata} / ${r.x.medVal.Ouro}</td>
-    ${MESES_S2.map((m,i)=> r.x.conta[i]
-      ? `<td class="c">${selMed('', r.x.medMes[i], `data-med-id="${r.p.id}" data-mes="${i}" data-tip="${m}: Des ${brl2(r.x.des[i])} · Rede ${brl2(r.x.rede[i])}"`, !ed)}</td>`
-      : `<td class="c"><span class="nao" data-tip="${esc(motivoMes(r.p,i))}">·</span></td>`).join('')}
-    ${ed?`<td class="c"><select class="sm" data-todos="${r.p.id}"><option value="">aplicar…</option>${MEDS.map(m=>`<option>${m}</option>`).join('')}<option value="__limpa">limpar</option></select></td>`:''}
-    <td class="n mono">${r.mDes}</td><td class="n mono">${brl(r.tDes)}</td><td class="n mono">${brl(r.tRede)}</td><td class="n mono"><b>${brl(r.total)}</b></td>
-    ${verSal()?`<td class="n mono">${r.pSal==null?'—':pct(r.pSal)}</td>`:''}<td class="n mono">${pct(r.pTeto)}</td>
-    <td class="fbcell">${ed
-      ? `<textarea class="fbk" data-fb="${r.p.id}" placeholder="Digite o feedback do semestre…" maxlength="4000">${esc(r.x.feedback||'')}</textarea><div class="fbst" id="fbst-${r.p.id}">${fbStatus(r.x)}</div>`
-      : `<div style="max-width:300px;white-space:pre-wrap;font-size:12.5px">${r.x.feedback?esc(r.x.feedback):'<span style="color:var(--ink3)">—</span>'}</div><div class="fbst">${fbStatus(r.x)}</div>`}</td>
-  </tr>`).join('')}
-  </tbody><tfoot><tr><td colspan="${3+(verSal()?1:0)+1}"><b>Total · ${L.length} colaboradores</b></td>
-    ${MESES_S2.map((m,i)=>`<td class="c mono" style="font-size:11px">${brl(mesDes[i]+mesRede[i])}</td>`).join('')}${ed?'<td></td>':''}
-    <td></td><td class="n mono"><b>${brl(tDes)}</b></td><td class="n mono"><b>${brl(tRede)}</b></td><td class="n mono"><b>${brl(total)}</b></td>${verSal()?'<td></td>':''}<td class="n mono">${pct(teto?total/teto:0)}</td>
-    <td class="fbst">${L.filter(r=>r.x.feedback).length} de ${L.length} com feedback</td></tr></tfoot></table></div></div>`;
-
-  v.querySelectorAll('#tS2 th[data-s]').forEach(th => th.onclick = () => { const k=th.dataset.s; SORT.s2 = {k, d: SORT.s2.k===k ? -SORT.s2.d : 1}; renderS2(); });
+  v.querySelectorAll('#tS2 th[data-s]').forEach(th => th.onclick = e => { if(e.target.tagName==='SELECT') return; const k=th.dataset.s; SORT.s2 = {k, d: SORT.s2.k===k ? -SORT.s2.d : 1}; renderS2(); });
   v.querySelectorAll('select[data-med-id]').forEach(s => s.onchange = () => salvarMedalha(+s.dataset.medId, +s.dataset.mes, s.value||null, s));
   v.querySelectorAll('textarea[data-fb]').forEach(t => {
-    t.oninput = () => { t.classList.remove('ok','erro'); $('#fbst-'+t.dataset.fb).textContent = 'não salvo · grava ao sair do campo'; };
+    t.oninput = () => { t.classList.remove('ok','erro'); $('#fbst-'+t.dataset.fb).textContent = 'não salvo · grava ao sair'; };
     t.onchange = () => salvarFeedback(+t.dataset.fb, t);
   });
-  v.querySelectorAll('select[data-rede]').forEach(s => s.onchange = () => salvarRede(+s.dataset.rede, s.value||null, s));
+  v.querySelectorAll('select[data-rede]').forEach(s => { s.onclick = e => e.stopPropagation(); s.onchange = () => salvarRede(+s.dataset.rede, s.value||null, s); });
   v.querySelectorAll('select[data-todos]').forEach(s => s.onchange = () => { if(!s.value) return; salvarTodos(+s.dataset.todos, s.value==='__limpa'?null:s.value, s); });
   v.querySelectorAll('[data-pessoa]').forEach(e => e.onclick = () => abrirPessoa(+e.dataset.pessoa));
-  v.querySelectorAll('.kpi').forEach(k => k.onclick = () => drillS2(k.dataset.k, L));
+  v.querySelectorAll('.st').forEach(k => k.onclick = () => drillS2(k.dataset.k, L));
   v.querySelectorAll('.col').forEach(c => c.onclick = () => drillMes(+c.dataset.mes, L));
   v.querySelectorAll('.bar[data-med]').forEach(b => b.onclick = () => drillMed(b.dataset.med, L));
 }
@@ -554,7 +640,7 @@ const salvarTodos = (id, med, el) => gravar(el, 'plr_set_medalha_todos', {p_cicl
 function fbStatus(x){
   if(!x || !x.feedback) return '';
   const quem = (x.feedbackPor||'').split('@')[0], em = x.feedbackEm ? dBr(x.feedbackEm.slice(0,10)) + ' ' + x.feedbackEm.slice(11,16) : '';
-  return 'salvo' + (quem?' por '+esc(quem):'') + (em?' em '+em:'');
+  return '✓ ' + (quem?esc(quem):'salvo') + (em?'<br>'+em:'');
 }
 async function salvarFeedback(id, t){
   const st = $('#fbst-'+id); if(st) st.textContent = 'gravando…';
@@ -562,8 +648,9 @@ async function salvarFeedback(id, t){
     const c = await rpc('plr_set_feedback', {p_ciclo:CICLO, p_id:id, p_texto:t.value});
     aplicarCiclo(c);                         /* sem redesenhar a tabela: não perde o que está sendo digitado em outro campo */
     const x = s2De(id); t.classList.add('ok'); if(st) st.innerHTML = fbStatus(x) || 'feedback apagado';
-    const ft = document.querySelector('#tS2 tfoot .fbst');
-    if(ft){ const vis = [...document.querySelectorAll('#tS2 tbody tr')].map(tr=>s2De(+tr.dataset.id)); ft.textContent = vis.filter(v=>v&&v.feedback).length+' de '+vis.length+' com feedback'; }
+    const vis = [...document.querySelectorAll('#tS2 tbody tr')].map(tr=>s2De(+tr.dataset.id)), nf = vis.filter(v=>v&&v.feedback).length;
+    const ft = document.querySelector('#tS2 tfoot .fbcount'); if(ft) ft.textContent = nf+' de '+vis.length+' com feedback';
+    const nb = $('#nFb'); if(nb) nb.textContent = nf+' / '+vis.length;
   }catch(e){ t.classList.add('erro'); if(st) st.textContent = 'Não gravou: '+e.message; }
 }
 const salvarRede = (mes, med, el) => gravar(el, 'plr_set_rede', {p_ciclo:CICLO, p_mes:mes, p_medalha:med}, 'Medalha da rede de '+MESES_S2[mes]+' gravada · quadro recalculado');
@@ -573,7 +660,7 @@ let PESSOA_ABERTA = null;
 function abrirPessoa(id){
   const p = PESSOAS.find(x=>x.id===id); if(!p) return;
   PESSOA_ABERTA = id;
-  const r = podePlr() && S2 ? linhaS2(p) : null, s1 = S1[id], h1 = (p.hist||{})['2026-S1'];
+  const r = podePlr() && S2 ? linhaS2(p) : null, s1 = S1[id], h1 = hS1(p);
   const ed = editaPlr(), es = editaSit();
   $('#mdl').innerHTML = `<div class="mh">${avatar(p)}<div><h2>${esc(p.nome)}</h2><p>${esc(p.cargo)} · ${esc(SETOR_NOME[p.setor]||p.setor)} · matrícula ${esc(p.matricula||'—')} · admissão ${dBr(p.adm)} · ${tagSit(p)}</p></div><button class="x" data-fechar>×</button></div>
   <div class="mb">
@@ -658,7 +745,9 @@ const COLS_L = [{n:'Colaborador'},{n:'Cargo'},{n:'Setor'},{n:'Situação'},{n:'M
 function drillS2(k, L){
   const map = {todos:['Colaboradores','Todos do filtro atual',()=>true], desl:['Desligados','Situação = Desligado',r=>r.p.situacao==='Desligado'],
     pend:['Meses sem medalha','Colaboradores com mês que conta e sem medalha lançada',r=>r.pend>0],
-    des:['Desempenho (40%)','Colaboradores com valor de Desempenho',r=>r.tDes>0], rede:['Rede (60%)','Colaboradores com valor de Rede',r=>r.tRede>0], total:['Total da PLR','Todos do filtro, com o total do semestre',()=>true]}[k];
+    des:['Desempenho (40%)','Colaboradores com valor de Desempenho',r=>r.tDes>0], rede:['Rede (60%)','Colaboradores com valor de Rede',r=>r.tRede>0], total:['Total da PLR','Todos do filtro, com o total do semestre',()=>true],
+    fbk:['Feedback PLR 2º semestre','Colaboradores com feedback registrado',r=>!!r.x.feedback]}[k];
+  if(!map) return;
   abrirLista(map[0]+' · 2º semestre', map[1], COLS_L, L.filter(map[2]).map(linhaLista));
 }
 function drillMes(i, L){
@@ -675,53 +764,188 @@ function drillMed(m, L){
   abrirLista(m==='pend'?'Meses sem medalha':'Medalhas '+m, 'Um registro por colaborador e mês que conta', [{n:'Colaborador'},{n:'Mês'},{n:'Cargo'},{n:'Medalha'},{n:'Desempenho',num:1,money:1}], rows);
 }
 
-/* ====================== render: Feedback 1º semestre ====================== */
+/* ====================== render: Feedback 1º semestre (listagem) ====================== */
 const vCls = s => s ? 'v'+(V[s]||2) : '';
+const ABR = {exec:'Exe',tec:'Téc',colab:'Col',resp:'Resp',entrega:'Ent',dominio:'Dom',pessoas:'Pes',autonomia:'Aut',conduta:'Cnd',desafio:'Des',aprende:'Apr',aderencia:'Ade'};
+const FB_ABERTO = new Set();
+function notasFb(h){
+  if(!h) return {crit:[], pot:[], media:null, tipo:null};
+  const gt = h.gt && GT_CRIT.some(([k])=>h.gt[k]);
+  const lista = gt ? GT_CRIT.map(([k,n])=>[k,n,h.gt[k]]) : h.nb ? NB_CRIT.map(([k,n])=>[k,n,h.nb[k]]) : [];
+  const vs = lista.map(c=>V[c[2]]).filter(Boolean);
+  const pot = h.pot ? POT_CRIT.map(([k,n])=>[k,n,h.pot[k]]).filter(c=>c[2]) : [];
+  return {crit:lista, pot, media: vs.length ? soma(vs)/vs.length : null, tipo: gt?'Liderança':'Operacional'};
+}
+const pills = l => l.map(([k,n,val]) => `<span class="pl ${vCls(val)}" data-tip="${esc(n)}: ${esc(val||'—')}">${ABR[k]}<b>${esc(val||'—')}</b></span>`).join('');
+const retornoTxt = h => h.fbColab && !/^s\/?n$/i.test(h.fbColab.trim()) ? h.fbColab : (h.fbColab ? 'sem comentário' : '');
 function renderFb(){
   const v = $('#v-fb');
-  const L = PESSOAS.filter(passa).sort((a,b)=>a.nome.localeCompare(b.nome));
-  const comH = L.filter(p => (p.hist||{})['2026-S1']);
-  const feitos = comH.filter(p => p.hist['2026-S1'].fbFeito);
-  const medias = NB_CRIT.map(([k,n]) => { const vs = comH.map(p=>p.hist['2026-S1'].nb&&V[p.hist['2026-S1'].nb[k]]).filter(Boolean); return [n, vs.length?soma(vs)/vs.length:null]; });
+  const L = PESSOAS.filter(passa).map(p => { const h=hS1(p), n=notasFb(h);
+    return {p, h, n, s1:S1[p.id], st: !h ? 'novo' : h.fbFeito ? 'sim' : 'nao'}; });
+  const ordSt = {sim:1, nao:2, novo:3}, ordMed = {Ouro:1, Prata:2, Bronze:3};
+  const get = {nome:r=>r.p.nome, cargo:r=>r.p.cargo+r.p.setor, st:r=>ordSt[r.st], media:r=>r.n.media==null?-1:r.n.media, med:r=>r.s1?ordMed[r.s1.medDes]||9:9, trilha:r=>(r.h&&r.h.pot&&r.h.pot.trilha)||'', plr:r=>r.s1?+r.s1.total:-1};
+  const o = SORT.fb; L.sort((a,b)=>{ const x=get[o.k](a), y=get[o.k](b); return (x>y?1:x<y?-1:0)*o.d || a.p.nome.localeCompare(b.p.nome); });
+  const comH = L.filter(r=>r.h), feitos = comH.filter(r=>r.st==='sim');
+  const medias = NB_CRIT.map(([k,n]) => { const vs = comH.map(r=>r.h.nb&&V[r.h.nb[k]]).filter(Boolean); return [k, n, vs.length?soma(vs)/vs.length:null]; });
+  const arrow = k => o.k===k ? (o.d>0?' ▲':' ▼') : '';
+  const nf1 = x => x==null ? '—' : x.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const plr = podePlr();
+  const ncol = 9 + (plr?1:0);
+
   v.innerHTML = `
-  <div class="sec">Histórico do 1º semestre 2026 · ciclo fechado · ${L.length} colaboradores no filtro</div>
-  <div class="clusters"><div class="cluster"><h4>Feedback <span>${feitos.length} de ${comH.length} registrados</span></h4><div class="kpis">
-    <div class="kpi" data-k="aval"><div class="l">Avaliados no 1º semestre</div><div class="v">${comH.length}</div><div class="s">${L.length-comH.length} entraram depois ou não participaram</div></div>
-    <div class="kpi" data-k="feito" style="border-top-color:var(--ok)"><div class="l">Feedback registrado</div><div class="v">${feitos.length}</div><div class="s">${pct(comH.length?feitos.length/comH.length:0)} dos avaliados</div></div>
-    <div class="kpi" data-k="sem" style="border-top-color:var(--late)"><div class="l">Sem feedback</div><div class="v">${comH.length-feitos.length}</div><div class="s">avaliados sem conversa registrada</div></div>
-  </div></div>
-  <div class="cluster"><h4>Média das notas operacionais <span>escala 1 Baixo · 4 Ótimo</span></h4>
-    ${medias.map(([n,m])=>`<div class="bar"><div class="lb">${n}</div><div class="tr"><div class="fl" style="width:${m?100*m/4:0}%">${m?m.toLocaleString('pt-BR',{maximumFractionDigits:2}):''}</div></div><div class="vv">${m?m.toLocaleString('pt-BR',{maximumFractionDigits:2})+' de 4':'—'}</div></div>`).join('')}
-  </div></div>
-  <div class="sec">Feedback por colaborador</div>
-  <div class="fb">${L.map(cardFb).join('') || '<div class="aviso">Nenhum colaborador no filtro.</div>'}</div>`;
-  v.querySelectorAll('.kpi').forEach(k => k.onclick = () => {
-    const f = {aval:p=>(p.hist||{})['2026-S1'], feito:p=>((p.hist||{})['2026-S1']||{}).fbFeito, sem:p=>(p.hist||{})['2026-S1'] && !p.hist['2026-S1'].fbFeito}[k.dataset.k];
-    abrirLista('Feedback 1º semestre', k.querySelector('.l').textContent, [{n:'Colaborador'},{n:'Cargo'},{n:'Setor'},{n:'Data do feedback'},{n:'Registrado por'}],
-      L.filter(f).map(p=>{ const h=p.hist['2026-S1']; const r=[{v:p.nome,h:`<b>${esc(p.nome)}</b>`},{v:p.cargo},{v:SETOR_NOME[p.setor]||p.setor},{v:h.fbData||'—'},{v:h.fbPor||h.modPor||'—'}]; r.id=p.id; return r; }));
+  <div class="strip">
+    <div class="st" data-k="aval"><span class="l">Avaliados no 1º semestre</span><b>${comH.length}</b><small>de ${L.length} no filtro</small></div>
+    <div class="st" data-k="feito" style="--c:var(--ok)"><span class="l">Feedback registrado</span><b>${feitos.length}</b><small>${pct(comH.length?feitos.length/comH.length:0)} dos avaliados</small></div>
+    <div class="st" data-k="sem" style="--c:var(--late)"><span class="l">Sem feedback</span><b>${comH.length-feitos.length}</b><small>avaliados sem conversa</small></div>
+    <div class="st" data-k="novo" style="--c:var(--stone)"><span class="l">Não avaliados</span><b>${L.length-comH.length}</b><small>entraram depois</small></div>
+    <div class="st medias"><span class="l">Média operacional · 1 Baixo a 4 Ótimo</span><div>${medias.map(([k,n,m])=>`<span class="pl ${m?'v'+Math.round(m):''}" data-tip="${n}: média ${nf1(m)}">${ABR[k]}<b>${m?m.toLocaleString('pt-BR',{maximumFractionDigits:2}):'—'}</b></span>`).join('')}</div></div>
+  </div>
+  <div class="card"><div class="tw tw-main"><table id="tFb" class="cpt"><thead><tr>
+    <th data-s="nome">Colaborador${arrow('nome')}</th><th data-s="cargo">Cargo · setor${arrow('cargo')}</th>
+    <th data-s="st">Feedback${arrow('st')}</th><th>Notas de desempenho</th><th data-s="media" class="n">Média${arrow('media')}</th>
+    <th>Potencial</th><th data-s="trilha">Trilha${arrow('trilha')}</th><th data-s="med">Medalha S1${arrow('med')}</th>${plr?`<th data-s="plr" class="n">PLR S1${arrow('plr')}</th>`:''}
+    <th>Evidências do gestor · retorno do colaborador</th>
+  </tr></thead><tbody>
+  ${L.map(r => { const h=r.h, ab=FB_ABERTO.has(r.p.id);
+    const ev = h ? (h.ev || (h.gt&&h.gt.ev) || '') : '';
+    const linha = `<tr class="row fbrow${ab?' ab':''}" data-fbid="${r.p.id}">
+      <td><div class="who" data-pessoa="${r.p.id}">${avatar(r.p)}<span class="nm">${esc(r.p.nome)}</span>${sitMini(r.p)}</div></td>
+      <td class="cg" title="${esc(r.p.cargo)}">${esc(r.p.cargo)}<span> · ${esc(SETOR_NOME[r.p.setor]||r.p.setor)}</span></td>
+      <td>${r.st==='sim'?`<span class="tag t-Efetivo" data-tip="${esc('Registrado por '+((h.fbPor||h.modPor||'—').split('@')[0]))}">✓ ${esc(h.fbData||'feito')}</span>`:r.st==='nao'?'<span class="tag t-Desligado">sem feedback</span>':`<span class="tag t-pend" data-tip="Admissão ${dBr(r.p.adm)}">não avaliado</span>`}</td>
+      <td class="pls">${h ? (r.n.tipo==='Liderança'?'<span class="tp">GT</span>':'')+pills(r.n.crit) : ''}</td>
+      <td class="n mono"><b class="${r.n.media?'v'+Math.round(r.n.media):''}">${nf1(r.n.media)}</b></td>
+      <td class="pls">${pills(r.n.pot)}</td>
+      <td>${h&&h.pot&&h.pot.trilha?esc(TRILHA[h.pot.trilha]||h.pot.trilha):'—'}</td>
+      <td>${r.s1?`<span class="tag t-${r.s1.medDes}">${r.s1.medDes}</span>`:'—'}</td>
+      ${plr?`<td class="n mono">${r.s1?brl(r.s1.total):'—'}</td>`:''}
+      <td class="txtc">${h?`<span class="clip">${ev?esc(ev):'<i>sem evidência</i>'}</span>${retornoTxt(h)?`<span class="clip rt">↳ ${esc(retornoTxt(h))}</span>`:''}`:''}<span class="exp">${h?(ab?'▴':'▾'):''}</span></td>
+    </tr>`;
+    if(!h || !ab) return linha;
+    const bloco = (k,t) => t ? `<div><div class="k">${k}</div><p>${esc(t)}</p></div>` : '';
+    return linha + `<tr class="det"><td colspan="${ncol}"><div class="detg">
+      ${bloco('Evidências do gestor', h.ev)}${bloco('Devolutiva de liderança', h.gt&&h.gt.ev)}${bloco('Retorno do colaborador', retornoTxt(h))}${bloco('Justificativa de responsabilidade', h.respJust)}
+      ${!h.ev && !(h.gt&&h.gt.ev) && !retornoTxt(h) && !h.respJust ? '<div><p style="color:var(--ink3)">Nenhum texto registrado.</p></div>' : ''}
+    </div></td></tr>`; }).join('') || `<tr><td colspan="${ncol}">Nenhum colaborador no filtro.</td></tr>`}
+  </tbody></table></div></div>
+  <div class="legend" style="margin:6px 2px 0"><span><i style="background:var(--late)"></i>Baixo</span><span><i style="background:var(--accent)"></i>Médio</span><span><i style="background:var(--nf)"></i>Bom</span><span><i style="background:var(--ok)"></i>Ótimo</span>
+    <span>· Exe Execução · Téc Perfil técnico · Col Colaboração · Resp Responsabilidade · Des Assumir desafios · Apr Aprende rápido · Ade Aderência à trilha · GT liderança e analistas (Ent Entrega · Dom Domínio · Pes Pessoas · Aut Autonomia · Cnd Conduta)</span>
+    <span style="margin-left:auto">clique na linha para ler os textos completos</span></div>`;
+
+  v.querySelectorAll('#tFb th[data-s]').forEach(th => th.onclick = () => { const k=th.dataset.s; SORT.fb = {k, d: SORT.fb.k===k ? -SORT.fb.d : 1}; renderFb(); });
+  v.querySelectorAll('tr.fbrow').forEach(tr => tr.onclick = e => {
+    if(e.target.closest('[data-pessoa]')) return;
+    const id = +tr.dataset.fbid; FB_ABERTO.has(id) ? FB_ABERTO.delete(id) : FB_ABERTO.add(id);
+    const sc = v.querySelector('.tw').scrollTop; renderFb(); v.querySelector('.tw').scrollTop = sc;
   });
   v.querySelectorAll('[data-pessoa]').forEach(e => e.onclick = () => abrirPessoa(+e.dataset.pessoa));
+  v.querySelectorAll('.st[data-k]').forEach(k => k.onclick = () => {
+    const f = {aval:r=>r.h, feito:r=>r.st==='sim', sem:r=>r.st==='nao', novo:r=>!r.h}[k.dataset.k];
+    abrirLista('Feedback 1º semestre', k.querySelector('.l').textContent, [{n:'Colaborador'},{n:'Cargo'},{n:'Setor'},{n:'Admissão'},{n:'Data do feedback'},{n:'Média',num:1},{n:'Registrado por'}],
+      L.filter(f).map(r=>{ const h=r.h||{}; const x=[{v:r.p.nome,h:`<b>${esc(r.p.nome)}</b>`},{v:r.p.cargo},{v:SETOR_NOME[r.p.setor]||r.p.setor},{v:r.p.adm||'',t:dBr(r.p.adm)},{v:h.fbData||'—'},{v:r.n.media==null?0:Math.round(r.n.media*100)/100,t:nf1(r.n.media)},{v:((h.fbPor||h.modPor||'—')+'').split('@')[0]}]; x.id=r.p.id; return x; }));
+  });
 }
-function cardFb(p){
-  const h = (p.hist||{})['2026-S1'], s1 = S1[p.id];
-  const txt = (k, t) => `<div class="txt"><div class="k">${k}</div><p class="${t?'':'vazio'}">${t?esc(t):'não registrado'}</p></div>`;
-  let corpo;
-  if(!h){ corpo = `<p class="txt"><span class="vazio" style="color:var(--ink3);font-style:italic">Não avaliado no 1º semestre (admissão ${dBr(p.adm)}).</span></p>`; }
-  else {
-    const gt = h.gt && GT_CRIT.some(([k])=>h.gt[k]);
-    corpo = (gt
-      ? `<div class="crit g5">${GT_CRIT.map(([k,n])=>`<div><div class="k">${n}</div><div class="vl ${vCls(h.gt[k])}">${esc(h.gt[k]||'—')}</div></div>`).join('')}</div>`
-      : h.nb ? `<div class="crit">${NB_CRIT.map(([k,n])=>`<div><div class="k">${n}</div><div class="vl ${vCls(h.nb[k])}">${esc(h.nb[k]||'—')}</div></div>`).join('')}</div>` : '')
-    + (h.pot && POT_CRIT.some(([k])=>h.pot[k]) ? `<div class="crit" style="grid-template-columns:repeat(4,1fr)">${POT_CRIT.map(([k,n])=>`<div><div class="k">${n}</div><div class="vl ${vCls(h.pot[k])}">${esc(h.pot[k]||'—')}</div></div>`).join('')}<div><div class="k">Trilha</div><div class="vl">${esc(TRILHA[h.pot.trilha]||'—')}</div></div></div>` : '')
-    + txt('Evidências do gestor', h.ev)
-    + (gt ? txt('Devolutiva de liderança', h.gt.ev) : '')
-    + txt('Retorno do colaborador', h.fbColab && !/^s\/?n$/i.test(h.fbColab.trim()) ? h.fbColab : (h.fbColab ? 'Sem comentário (“'+h.fbColab.trim()+'”)' : null))
-    + (h.respJust ? txt('Justificativa de responsabilidade', h.respJust) : '');
-  }
-  const status = !h ? '<span class="tag t-pend">não avaliado</span>' : h.fbFeito ? `<span class="tag t-Efetivo">feedback ${esc(h.fbData||'')}</span>` : '<span class="tag t-Desligado">sem feedback</span>';
-  return `<div class="card fbc"><div class="top"><div class="who" data-pessoa="${p.id}">${avatar(p)}</div><div class="inf"><div class="nm">${esc(p.nome)}</div>
-    <div style="font-size:11.5px;color:var(--ink2)">${esc(p.cargo)} · ${esc(SETOR_NOME[p.setor]||p.setor)} · admissão ${dBr(p.adm)}</div><div style="margin-top:3px">${tagSit(p)} ${status}</div></div>
-    <div class="rt">${s1?`Medalha S1 <span class="tag t-${s1.medDes}">${s1.medDes}</span>${podePlr()?'<br>PLR S1 <b>'+brl(s1.total)+'</b>':''}`:''}${h&&(h.fbPor||h.modPor)?'<br>por '+esc((h.fbPor||h.modPor).split('@')[0]):''}</div></div>${corpo}</div>`;
+
+/* ====================== render: Quadro de colaboradores ====================== */
+const MESES12 = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const ANO_QD = 2026;
+const QD = {per:'ano', formula:'desl'};
+const dUTC = s => s ? Date.parse(String(s).slice(0,10)+'T00:00:00Z') : null;
+/* dias trabalhados no mês: da admissão (ou dia 1) até o desligamento (ou último dia), menos os dias afastado */
+function diasMes(p, m){
+  const ini = Date.UTC(ANO_QD, m, 1), fim = Date.UTC(ANO_QD, m+1, 0);
+  const adm = dUTC(p.adm), dl = dUTC(p.desligEm);
+  const a = Math.max(adm==null?ini:adm, ini), b = Math.min(dl==null?fim:dl, fim);
+  const bruto = b>=a ? Math.round((b-a)/864e5)+1 : 0;
+  let afast = 0;
+  if(bruto && p.afastIni){ const ai = Math.max(dUTC(p.afastIni), a), af = Math.min(p.afastFim?dUTC(p.afastFim):fim, b); if(af>=ai) afast = Math.round((af-ai)/864e5)+1; }
+  return {bruto, afast, util: bruto-afast};
+}
+const noMes = (iso, m) => !!iso && +String(iso).slice(0,4)===ANO_QD && +String(iso).slice(5,7)===m+1;
+function mesesQd(){
+  const hoje = new Date(), lim = hoje.getFullYear()>ANO_QD ? 11 : hoje.getFullYear()<ANO_QD ? -1 : hoje.getMonth();
+  const base = QD.per==='s1' ? [0,1,2,3,4,5] : QD.per==='s2' ? [6,7,8,9,10,11] : [0,1,2,3,4,5,6,7,8,9,10,11];
+  return base.filter(m => m<=lim);
+}
+function quadroMes(L, m){
+  const r = {m, ativos:[], efetivo:[], adm:[], desl:[], afast:[]};
+  L.forEach(p => { const d = diasMes(p, m);
+    if(d.bruto>0) r.ativos.push(p);
+    if(d.util>15) r.efetivo.push(p);
+    if(d.afast>0) r.afast.push(p);
+    if(noMes(p.adm, m)) r.adm.push(p);
+    if(noMes(p.desligEm, m)) r.desl.push(p); });
+  r.turn = r.efetivo.length ? (QD.formula==='desl' ? r.desl.length : (r.adm.length + r.desl.length)/2) / r.efetivo.length : 0;
+  return r;
+}
+function renderQd(){
+  const v = $('#v-qd');
+  const L = PESSOAS.filter(passa), ms = mesesQd();
+  if(!ms.length){ v.innerHTML = '<div class="aviso">Período sem meses fechados.</div>'; return; }
+  const Q = ms.map(m => quadroMes(L, m));
+  const efMed = soma(Q.map(q=>q.efetivo.length))/Q.length;
+  const nAdm = soma(Q.map(q=>q.adm.length)), nDesl = soma(Q.map(q=>q.desl.length));
+  const turnPer = efMed ? (QD.formula==='desl' ? nDesl : (nAdm+nDesl)/2) / efMed : 0;
+  const ult = Q[Q.length-1];
+  const mx = Math.max(1, ...Q.map(q=>q.ativos.length));
+  const setores = [...new Set(L.map(p=>p.setor))].sort((a,b)=>(SETOR_NOME[a]||a).localeCompare(SETOR_NOME[b]||b));
+  const porSetor = setores.map(s => { const Ls = L.filter(p=>p.setor===s), qs = ms.map(m=>quadroMes(Ls,m));
+    const em = soma(qs.map(q=>q.efetivo.length))/qs.length, de = soma(qs.map(q=>q.desl.length)), ad = soma(qs.map(q=>q.adm.length));
+    return {s, qs, em, de, ad, t: em ? (QD.formula==='desl' ? de : (ad+de)/2)/em : 0}; });
+  const fTxt = QD.formula==='desl' ? 'desligados ÷ efetivo' : '((admissões + desligados) ÷ 2) ÷ efetivo';
+  const pc = n => pct(n).replace('%','') + '%';
+  const nomePer = {ano:'jan–dez '+ANO_QD, s1:'1º semestre '+ANO_QD, s2:'2º semestre '+ANO_QD}[QD.per];
+  const cel = (arr, tipo, m, extra) => `<td class="n mono ${arr.length?'clk':''}" data-qd="${tipo}" data-m="${m}" ${extra||''}>${arr.length||'·'}</td>`;
+
+  v.innerHTML = `
+  <div class="qbar">
+    <label>Período <select id="qdPer"><option value="ano">${ANO_QD} · jan–dez</option><option value="s1">1º semestre</option><option value="s2">2º semestre</option></select></label>
+    <label>Turnover <select id="qdForm"><option value="desl">Desligados ÷ efetivo</option><option value="media">(Admissões + desligados) ÷ 2 ÷ efetivo</option></select></label>
+    <span class="qnote">Efetivo = mais de 15 dias de atividade no mês (dias afastado não contam).</span>
+  </div>
+  <div class="strip">
+    <div class="st" data-qk="ult"><span class="l">Efetivo em ${MESES12[ult.m]}</span><b>${ult.efetivo.length}</b><small>${ult.ativos.length} ativos no mês</small></div>
+    <div class="st" data-qk="med"><span class="l">Efetivo médio</span><b>${efMed.toLocaleString('pt-BR',{maximumFractionDigits:1})}</b><small>${nomePer}</small></div>
+    <div class="st" data-qk="adm" style="--c:var(--ok)"><span class="l">Admissões</span><b>${nAdm}</b><small>no período</small></div>
+    <div class="st" data-qk="desl" style="--c:var(--late)"><span class="l">Desligados</span><b>${nDesl}</b><small>no período</small></div>
+    <div class="st" data-qk="turn" style="--c:var(--late)"><span class="l">Turnover do período</span><b>${pc(turnPer)}</b><small>média ${pc(turnPer/Q.length)} ao mês</small></div>
+  </div>
+  <div class="qgrid">
+    <div class="card"><div class="tw"><table class="cpt" id="tQd"><thead><tr><th>Mês</th><th class="n">Ativos no mês</th><th class="n">Efetivo (&gt;15 dias)</th><th class="n">Admissões</th><th class="n">Desligados</th><th class="n">Afastados</th><th class="n">Turnover</th></tr></thead><tbody>
+    ${Q.map(q=>`<tr class="row"><td><b>${MESES12[q.m]}</b>/${String(ANO_QD).slice(2)}</td>${cel(q.ativos,'ativos',q.m)}${cel(q.efetivo,'efetivo',q.m,'style="font-weight:700"')}${cel(q.adm,'adm',q.m)}${cel(q.desl,'desl',q.m,q.desl.length?'style="color:var(--late);font-weight:700"':'')}${cel(q.afast,'afast',q.m)}
+      <td class="n mono"><span class="tbar"><i style="width:${Math.min(100,q.turn*1000)}%"></i></span>${pc(q.turn)}</td></tr>`).join('')}
+    </tbody><tfoot><tr><td><b>Período</b></td><td></td><td class="n mono">média ${efMed.toLocaleString('pt-BR',{maximumFractionDigits:1})}</td><td class="n mono"><b>${nAdm}</b></td><td class="n mono"><b>${nDesl}</b></td><td></td><td class="n mono"><b>${pc(turnPer)}</b></td></tr></tfoot></table></div></div>
+    <div class="card pnl"><h3>Efetivo e desligamentos por mês</h3><div class="sub">Coluna = efetivo (&gt;15 dias) · em cima, desligados e turnover do mês</div>
+      <div class="cols qcols">${Q.map(q=>`<div class="col" data-qd="efetivo" data-m="${q.m}" data-tip="${MESES12[q.m]}: efetivo ${q.efetivo.length} · ativos ${q.ativos.length} · admissões ${q.adm.length} · desligados ${q.desl.length} · turnover ${pc(q.turn)}">
+        <div class="vt">${q.efetivo.length}</div><div class="qd ${q.desl.length?'on':''}">${q.desl.length?'↓'+q.desl.length+' · '+pc(q.turn):'—'}</div>
+        <div class="stk" style="height:${80*q.efetivo.length/mx}%"><div class="sg" style="height:100%;background:var(--navy3)"></div></div><div class="lb">${MESES12[q.m]}</div></div>`).join('')}</div>
+    </div>
+  </div>
+  <div class="sec">Efetivo por setor · ${nomePer}</div>
+  <div class="card"><div class="tw"><table class="cpt" id="tQs"><thead><tr><th>Setor</th>${ms.map(m=>`<th class="n">${MESES12[m]}</th>`).join('')}<th class="n">Efetivo médio</th><th class="n">Admissões</th><th class="n">Desligados</th><th class="n">Turnover</th></tr></thead><tbody>
+    ${porSetor.map(x=>`<tr class="row"><td><b>${esc(SETOR_NOME[x.s]||x.s)}</b></td>${x.qs.map(q=>`<td class="n mono clk" data-qs="${esc(x.s)}" data-m="${q.m}" data-tip="${esc(SETOR_NOME[x.s]||x.s)} · ${MESES12[q.m]}: ${q.efetivo.length} efetivos${q.desl.length?' · '+q.desl.length+' desligado(s)':''}">${q.efetivo.length}${q.desl.length?`<sup>↓${q.desl.length}</sup>`:''}</td>`).join('')}
+      <td class="n mono">${x.em.toLocaleString('pt-BR',{maximumFractionDigits:1})}</td><td class="n mono">${x.ad}</td><td class="n mono" style="${x.de?'color:var(--late);font-weight:700':''}">${x.de}</td><td class="n mono">${pc(x.t)}</td></tr>`).join('')}
+  </tbody></table></div></div>`;
+
+  $('#qdPer').value = QD.per; $('#qdForm').value = QD.formula;
+  $('#qdPer').onchange = e => { QD.per = e.target.value; renderQd(); };
+  $('#qdForm').onchange = e => { QD.formula = e.target.value; renderQd(); };
+  const COLS_Q = [{n:'Colaborador'},{n:'Cargo'},{n:'Setor'},{n:'Situação'},{n:'Admissão'},{n:'Desligamento'},{n:'Dias no mês',num:1},{n:'Dias afastado',num:1}];
+  const linhasQ = (ps, m) => ps.map(p => { const d = m==null ? null : diasMes(p, m);
+    const r=[{v:p.nome,h:`<b>${esc(p.nome)}</b>`},{v:p.cargo},{v:SETOR_NOME[p.setor]||p.setor},{v:p.situacao,h:tagSit(p)},{v:p.adm||'',t:dBr(p.adm)},{v:p.desligEm||'',t:p.desligEm?dBr(p.desligEm):'—'},{v:d?d.util:0,t:d?String(d.util):'—'},{v:d?d.afast:0,t:d?String(d.afast):'—'}]; r.id=p.id; return r; });
+  const ROT = {ativos:'Ativos no mês', efetivo:'Efetivo (mais de 15 dias)', adm:'Admissões', desl:'Desligados', afast:'Afastados no mês'};
+  v.querySelectorAll('[data-qd]').forEach(c => c.onclick = () => { const m=+c.dataset.m, q=quadroMes(L,m), k=c.dataset.qd;
+    abrirLista(ROT[k]+' · '+MESES12[m]+'/'+ANO_QD, 'Dias no mês = dias de atividade no mês, já descontado o afastamento', COLS_Q, linhasQ(q[k], m)); });
+  v.querySelectorAll('[data-qs]').forEach(c => c.onclick = () => { const m=+c.dataset.m, s=c.dataset.qs, q=quadroMes(L.filter(p=>p.setor===s),m);
+    abrirLista('Efetivo · '+(SETOR_NOME[s]||s)+' · '+MESES12[m]+'/'+ANO_QD, 'Mais de 15 dias de atividade no mês', COLS_Q, linhasQ(q.efetivo, m)); });
+  v.querySelectorAll('.st[data-qk]').forEach(c => c.onclick = () => { const k=c.dataset.qk;
+    if(k==='ult') return abrirLista('Efetivo em '+MESES12[ult.m]+'/'+ANO_QD, 'Mais de 15 dias de atividade no mês', COLS_Q, linhasQ(ult.efetivo, ult.m));
+    const ps = k==='adm' ? L.filter(p=>ms.some(m=>noMes(p.adm,m))) : k==='desl'||k==='turn' ? L.filter(p=>ms.some(m=>noMes(p.desligEm,m))) : L.filter(p=>ms.some(m=>diasMes(p,m).util>15));
+    abrirLista({adm:'Admissões',desl:'Desligados',turn:'Desligados (base do turnover)',med:'Efetivos em algum mês'}[k]+' · '+nomePer, 'Turnover: '+fTxt, COLS_Q, linhasQ(ps, null)); });
+}
+function csvQd(){
+  const L = PESSOAS.filter(passa), Q = mesesQd().map(m=>quadroMes(L,m));
+  csv('Quadro_colaboradores_'+ANO_QD+'_'+QD.per, ['Mês','Ativos no mês','Efetivo (>15 dias)','Admissões','Desligados','Afastados','Turnover %'],
+    Q.map(q=>[MESES12[q.m]+'/'+ANO_QD, q.ativos.length, q.efetivo.length, q.adm.length, q.desl.length, q.afast.length, Math.round(q.turn*10000)/100]));
 }
 
 /* ====================== render: PLR 1º semestre (fechado) ====================== */
@@ -759,6 +983,7 @@ function csv(nome, cab, linhas){
 }
 function csvAba(){
   const L = PESSOAS.filter(passa);
+  if(TAB==='qd') return csvQd();
   if(TAB==='s2' && S2) csv('PLR_2026-S2', ['Matrícula','Colaborador','Cargo','Setor','Situação','Desligado em','Bronze','Prata','Ouro',...MESES_S2.map(m=>'Medalha '+m),...MESES_S2.map(m=>'Conta '+m),...MESES_S2.map(m=>'Des '+m),...MESES_S2.map(m=>'Rede '+m),'Total Des','Total Rede','Total 2ºS','Feedback PLR 2º semestre','Feedback por','Feedback em'],
     L.map(p=>{ const r=linhaS2(p); return [p.matricula,p.nome,p.cargo,p.setor,p.situacao,dBr(p.desligEm),+r.x.medVal.Bronze,+r.x.medVal.Prata,+r.x.medVal.Ouro,...r.x.medMes.map(m=>m||''),...r.x.conta.map(c=>c?'sim':'não'),...r.x.des.map(Number),...r.x.rede.map(Number),r.tDes,r.tRede,r.total,r.x.feedback||'',r.x.feedbackPor||'',r.x.feedbackEm||'']; }));
   else if(TAB==='fb') csv('Feedback_2026-S1', ['Matrícula','Colaborador','Cargo','Setor','Situação','Feedback','Data','Execução','Perfil técnico','Colaboração','Responsabilidade','Evidências do gestor','Retorno do colaborador'],
@@ -772,11 +997,12 @@ function renderMeta(){
   $('#meta').innerHTML = `<b>${esc(PERFIL.nome)}</b> · ${esc(PERFIL.papel)}${editaPlr()?' · edita PLR':podePlr()?' · consulta PLR':''}<button class="btn ghost" id="bSair">Sair</button><br>
     Base: Supabase · NineBox Logística · atualizado ${ATUALIZADO?new Date(ATUALIZADO).toLocaleString('pt-BR'):'—'} · ${PESSOAS.length} colaboradores`;
   $('#bSair').onclick = sair;
+  $('#me').innerHTML = `${esc(PERFIL.nome)} · ${editaPlr()?'edita PLR':podePlr()?'consulta PLR':'sem PLR'} · atualizado ${ATUALIZADO?new Date(ATUALIZADO).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—'}`;
 }
 function renderTudo(manterAberto){
   montarFiltros(manterAberto);
-  ['s2','fb','s1'].forEach(t => $('#v-'+t).classList.toggle('hide', t!==TAB));
-  if(TAB==='s2') renderS2(); else if(TAB==='fb') renderFb(); else renderS1();
+  ['s2','qd','fb','s1'].forEach(t => $('#v-'+t).classList.toggle('hide', t!==TAB));
+  if(TAB==='s2') renderS2(); else if(TAB==='qd') renderQd(); else if(TAB==='fb') renderFb(); else renderS1();
 }
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   TAB = b.dataset.tab; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===b));

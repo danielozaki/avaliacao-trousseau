@@ -184,6 +184,8 @@ label.fl{display:block;font-size:10px;letter-spacing:.11em;text-transform:upperc
 /* ================= PORTA DE ENTRADA ================= */
 .gate{position:fixed;inset:0;z-index:100;background:var(--navy);display:grid;place-items:center;padding:20px}
 .gate.off{display:none}
+body.modo-plr2 .main>.top{display:none}
+body.modo-plr2 #pg-plr2{padding:0}
 .gatebox{width:100%;max-width:392px;background:var(--paper);border-radius:5px;padding:34px 32px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .gatebox .mark{margin:0 auto 16px}
 .gatebox h2{font-family:var(--serif);font-size:22px;font-weight:400;margin:0 0 3px;text-align:center}
@@ -1866,6 +1868,7 @@ function irPara(pg){
     if(!(n === 'admin' ? ehAdmin() : n === 'salario' ? podeVerSalario()
        : n === 'plr' ? podeVerPlr() : true)) pg = 'geral';
   }
+  document.body.classList.toggle('modo-plr2', pg==='plr2');   /* a tela PLR traz o próprio cabeçalho, abas e filtros */
   $$('.navbtn').forEach(b => b.classList.toggle('on', b.dataset.pg===pg));
   $$('.page').forEach(s => s.classList.toggle('on', s.id==='pg-'+pg));
   const t = TITULOS[pg];
