@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trousseau · PLR 2º semestre e Feedback 1º semestre</title>
+<style>
+:root{
+  /* paleta do sistema Nine Box Trousseau */
+  --navy:#0D1B2A; --navy2:#16324F; --navy3:#24506F; --gold:#C9A227; --gold-dk:#8F7113; --gold-lt:#EFE1A8;
+  --canvas:#F6F3EC; --card:#FFFFFF; --paper2:#FBF9F4; --line:#DED7C7; --line2:#EDE8DC;
+  --ink:#101F2C; --ink2:#3A4C5C; --ink3:#75858F;
+  --brand:var(--navy); --accent:var(--gold-dk); --sand:var(--gold-lt); --stone:#9A958D;
+  --late:#A8452F; --lateP:#8A5F72; --ok:#3F6B4A; --pers:#7C6A85; --nf:#24506F; --canc:#8E8A84;
+  --ouro:#8F7113; --ouroBg:#EFE1A8; --prata:#5A6A76; --prataBg:#E6E9EC; --bronze:#8A5A33; --bronzeBg:#EFDFD2;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --sans:'Inter','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --r:4px; --sh:0 1px 2px rgba(13,27,42,.06),0 8px 24px rgba(13,27,42,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:13px/1.5 var(--sans);color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1680px;margin:0 auto;padding:0 22px}
+header{background:var(--navy);border-bottom:2px solid var(--gold);color:#fff}
+.hd{display:flex;align-items:center;gap:24px;padding:16px 0 10px}
+.logo{display:flex;align-items:center;color:var(--gold)}
+.logo svg{height:24px;width:auto;display:block}
+.ttl h1{font:400 21px var(--serif);letter-spacing:-.01em}
+.ttl p{font-size:11.5px;color:var(--gold-lt);letter-spacing:.04em}
+.meta{margin-left:auto;text-align:right;font-size:11px;color:#B9CAD6;line-height:1.6}
+.meta b{color:#fff;font-weight:600}
+.meta button{margin-left:8px}
+.tabs{display:flex;gap:2px;padding-top:4px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;color:#B9CAD6;padding:9px 14px;font:500 13px var(--sans);cursor:pointer}
+.tab:hover{color:#fff}
+.tab.on{border-bottom-color:var(--gold);background:var(--navy2);color:#fff}
+body.embed header{display:none}
+body.embed .wrap{padding:0 34px 0 34px;max-width:1500px}
+body.embed .subtabs{display:flex}
+.subtabs{display:none;gap:4px;margin:18px 0 0;border-bottom:1px solid var(--line)}
+.subtabs .tab{color:var(--ink2);border-radius:3px 3px 0 0}
+.subtabs .tab.on{background:var(--card);color:var(--ink);border:1px solid var(--line);border-bottom:2px solid var(--gold);margin-bottom:-1px}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:6px 12px;font:600 12px var(--sans);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.25);color:#CFDDE7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.filters{margin:14px 0;padding:12px 14px}
+.frow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.fld label{display:block;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.fld input[type=text]{border:1px solid var(--line);border-radius:var(--r);padding:6px 9px;font:12.5px "Segoe UI",sans-serif;width:220px}
+.ms{position:relative}
+.ms>button{min-width:160px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px 26px 6px 9px;font:12.5px "Segoe UI",sans-serif;cursor:pointer;position:relative}
+.ms>button:after{content:'▾';position:absolute;right:9px;color:var(--ink3)}
+.ms .pn{display:none;position:absolute;z-index:30;top:100%;left:0;margin-top:3px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 6px 20px rgba(0,0,0,.12);padding:6px 0;min-width:200px;max-height:300px;overflow:auto}
+.ms.open .pn{display:block}
+.ms .pn label{display:flex;gap:7px;align-items:center;padding:4px 12px;font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:400;cursor:pointer;margin:0}
+.ms .pn label:hover{background:#F6F4F0}
+.ms .pn a{display:block;padding:6px 12px 2px;font-size:11.5px;color:var(--accent);cursor:pointer;border-top:1px solid var(--line2);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:#F3F1ED;border:1px solid var(--line);border-radius:12px;padding:2px 9px;font-size:11.5px;color:var(--ink2)}
+.chip b{cursor:pointer;margin-left:5px;color:var(--ink3)}
+.sec{display:flex;align-items:baseline;gap:12px;font:400 19px var(--serif);color:var(--ink);margin:28px 0 14px}
+.sec:after{content:'';flex:1;height:1px;background:var(--line)}
+.fbk{width:280px;min-height:52px;border:1px solid var(--line);border-radius:3px;padding:6px 8px;font:12.5px/1.4 var(--sans);color:var(--ink);background:var(--paper2);resize:vertical;white-space:pre-wrap}
+.fbk:focus{background:#fff;border-color:var(--gold)}
+.fbk.ok{border-color:var(--ok)}
+.fbk.erro{border-color:var(--late);background:#FBF0ED}
+.fbst{font-size:10.5px;color:var(--ink3);margin-top:2px;max-width:280px;white-space:normal}
+td.fbcell{white-space:normal;vertical-align:top;min-width:300px}
+.clusters{display:flex;flex-wrap:wrap;gap:12px}
+.cluster{background:#F3F1ED;border-radius:var(--r);padding:10px;flex:1 1 420px}
+.cluster h4{display:flex;justify-content:space-between;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 2px 8px}
+.cluster h4 span{color:var(--ink);letter-spacing:0;text-transform:none;font-size:12px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-top:2px solid var(--navy2);border-radius:var(--r);padding:13px 15px;cursor:pointer;position:relative}
+.kpi:hover{border-color:var(--gold)}
+.kpi:after{content:'⤢';position:absolute;right:8px;top:6px;color:var(--ink3);font-size:11px}
+.kpi .l{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.kpi .v{font:500 27px var(--mono);letter-spacing:-.02em;line-height:1.2;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .v.m{font-size:23px}
+.kpi .s{font-size:11px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px}
+.pnl{padding:12px 14px}
+.pnl h3{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.pnl .sub{font-size:11.5px;color:var(--ink2);margin:2px 0 10px}
+.rede{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.rede .m{border:1px solid var(--line);border-radius:var(--r);padding:8px;text-align:center;background:#FBFAF8}
+.rede .m .n{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:5px}
+.rede .m .x{font-size:11px;color:var(--ink2);margin-top:5px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:6px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;cursor:pointer}
+.col .vt{font-size:11px;font-weight:600;margin-bottom:3px;white-space:nowrap}
+.col .stk{width:70%;display:flex;flex-direction:column-reverse}
+.col .sg{width:100%}
+.col .lb{font-size:11px;color:var(--ink2);margin-top:5px}
+.legend{display:flex;gap:14px;font-size:11px;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;cursor:pointer}
+.bar .lb{width:120px;font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{flex:1;height:18px;background:#F4F2EE;border-radius:2px;position:relative;overflow:hidden}
+.bar .fl{height:100%;background:var(--accent);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;padding-left:6px;white-space:nowrap}
+.bar .vv{width:110px;text-align:right;font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.tw{overflow:auto;max-height:68vh}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:#fff;z-index:2;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer}
+td{padding:7px 8px;border-bottom:1px solid var(--line2);vertical-align:middle;white-space:nowrap}
+tr.row:hover td{background:#FAF8F5}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.c{text-align:center}
+.mono{font-family:var(--mono);font-size:12px}
+.pnl h3,.cluster h4{font-family:var(--serif)!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important}
+.bar .fl{background:var(--navy3)}
+th{background:var(--paper2)!important;border-bottom:1.5px solid var(--line)!important}
+.cluster{background:var(--paper2);border:1px solid var(--line2)}
+.who{display:flex;align-items:center;gap:9px;cursor:pointer}
+.av{width:30px;height:30px;border-radius:50%;background:#EFEBE4;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:var(--ink2);overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}
+.nm{font-weight:600;font-size:12.5px}
+.tag{display:inline-block;border-radius:3px;padding:1px 7px;font-size:10.5px;font-weight:600}
+.t-Ouro{background:var(--ouroBg);color:var(--ouro)}.t-Prata{background:var(--prataBg);color:var(--prata)}.t-Bronze{background:var(--bronzeBg);color:var(--bronze)}
+.t-Efetivo{background:#E4ECE8;color:var(--ok)}.t-Afastado{background:#EEE6F0;color:var(--pers)}.t-Desligado{background:#F3E1DB;color:var(--late)}
+.t-pend{background:#F1EEE9;color:var(--ink3)}
+select.med{border:1px solid var(--line);border-radius:3px;font:600 11px "Segoe UI",sans-serif;padding:3px 2px;width:66px;background:#fff;color:var(--ink3);cursor:pointer}
+select.med.Ouro{background:var(--ouroBg);color:var(--ouro);border-color:#E2D29A}
+select.med.Prata{background:var(--prataBg);color:var(--prata);border-color:#C9D1D4}
+select.med.Bronze{background:var(--bronzeBg);color:var(--bronze);border-color:#DEC5AC}
+select.med:disabled{cursor:default;opacity:1}
+select.sm{border:1px solid var(--line);border-radius:3px;font:11px "Segoe UI",sans-serif;padding:3px;color:var(--ink2);background:#fff}
+.nao{color:var(--ink3);font-weight:700;font-size:15px;cursor:help}
+.saving{opacity:.45;pointer-events:none}
+.fb{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px}
+.fbc{padding:14px 16px;break-inside:avoid}
+.fbc .top{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line2);padding-bottom:10px;margin-bottom:10px}
+.fbc .top .av{width:46px;height:46px;font-size:14px}
+.fbc .top .inf{flex:1}
+.fbc .top .rt{text-align:right;font-size:11px;color:var(--ink2)}
+.crit{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.crit.g5{grid-template-columns:repeat(5,1fr)}
+.crit div{background:#F8F6F2;border-radius:3px;padding:6px 7px}
+.crit .k{font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.crit .vl{font-size:12.5px;font-weight:600}
+.v4{color:var(--ok)}.v3{color:var(--nf)}.v2{color:var(--accent)}.v1{color:var(--late)}
+.txt{margin-top:8px}
+.txt .k{font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
+.txt p{white-space:pre-wrap;font-size:12.5px;color:var(--ink)}
+.txt p.vazio{color:var(--ink3);font-style:italic}
+.ov{display:none;position:fixed;inset:0;background:rgba(30,28,25,.45);z-index:50;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.ov.on{display:flex}
+.mdl{background:#fff;border-radius:var(--r);width:min(1100px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mdl .mh{display:flex;align-items:flex-start;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.mdl .mh h2{font-size:15px;font-weight:600}
+.mdl .mh p{font-size:11.5px;color:var(--ink2)}
+.mdl .mh .x{margin-left:auto;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink3);line-height:1}
+.mdl .mb{padding:14px 18px}
+.mdl .mf{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2)}
+.frm{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:#F8F6F2;border-radius:var(--r);padding:10px 12px;margin-top:10px}
+.frm input,.frm select{border:1px solid var(--line);border-radius:3px;padding:5px 7px;font:12.5px "Segoe UI",sans-serif}
+.frm input[type=number]{width:80px}
+#tip{position:fixed;z-index:60;background:#2E2D2A;color:#fff;font-size:11.5px;padding:6px 9px;border-radius:3px;pointer-events:none;display:none;max-width:320px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:8px 16px;border-radius:var(--r);font-size:12.5px;display:none;z-index:70}
+#login{max-width:380px;margin:80px auto;padding:26px 28px}
+#login h2{font-size:16px;margin-bottom:4px}
+#login p{font-size:12px;color:var(--ink2);margin-bottom:16px}
+#login input{width:100%;border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;font:13px "Segoe UI",sans-serif;margin-bottom:10px}
+#login .err{color:var(--late);font-size:12px;min-height:18px}
+.aviso{background:#F8EFD9;border:1px solid #E6D3A6;color:#6B5420;border-radius:var(--r);padding:9px 12px;font-size:12px;margin:12px 0}
+footer{margin:26px 0 30px;padding:14px 16px;font-size:12px;color:var(--ink2);line-height:1.65}
+footer h3{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+footer b{color:var(--ink)}
+.hide{display:none!important}
+@media print{
+  header .tabs,header .meta button,.filters,.noprint,#tip,#toast{display:none!important}
+  body{background:#fff}.card{box-shadow:none}.tw{max-height:none;overflow:visible}
+  .fb{grid-template-columns:1fr 1fr}.fbc{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <div class="logo"><svg aria-label="Trousseau" role="img" viewBox="0 0 1500 216"><path fill="currentColor" fill-rule="evenodd" d="M58.4 213.8C57.6 211.1 59.4 210 64.8 210C69.3 210 72.3 207.9 74 203.6C76.5 196.9 77.1 175.7 76.8 98L76.5 17.5L50 17.8C35.4 18 21.8 18.6 19.7 19.1C14.7 20.4 10.6 24.3 7.2 31C5.2 34.9 3.7 36.6 2.1 36.8C-0.1 37.1 -0.2 36.9 0.3 33.3C1.3 26.4 6.6 4.5 7.8 2.2C9.2 -0.3 11.5 -0.6 13.6 1.4C14.4 2.2 17.6 3.2 20.7 3.7C26.9 4.6 153.4 4.8 166 4L173.5 3.5L173.3 20.9C173 38.5 172.6 40.5 169.3 39.3C168.6 39 168 37.3 168 35.4C168 30.5 165.7 25.6 162.2 23.2C156.7 19.3 149 18.2 124.5 17.8L101.5 17.5L101.5 107.5C101.5 197.3 101.5 197.5 103.7 202.2C106.4 208.1 108.7 209.4 118 210C125.3 210.5 125.5 210.6 125.8 213.2L126.1 215.9L92.6 215.9C59.8 215.8 59.1 215.8 58.4 213.8ZM195.7 214C195 211.4 196.8 210 201.2 210C205.4 210 208.4 207.5 209.4 203.2C212.1 190.8 212.7 61.6 210.1 52.9C208.6 48.1 205.3 46 199.3 46C193.7 46 191.5 44.9 192.3 42.5C192.9 41 196.5 40.9 234.7 41.3C279.5 41.8 278.7 41.7 292 47.3C300.9 51.1 310.4 62.9 313.3 73.7C315.5 81.7 315.4 85.1 313.1 94.7C310.1 107.2 305 115.7 293.6 127.5C289.5 131.8 286.3 135.7 286.6 136.2C287.1 137 296.5 148.7 308.5 163.6C317.9 175.2 331 190 337.7 196.6C346.8 205.4 354 209.2 363.5 209.9C370.2 210.5 370.5 210.6 370.8 213.2L371.1 216L355.5 216C338.7 216 332.5 214.7 323.4 209.5C315.4 204.9 301.7 189.1 276.1 155.2C271 148.4 266.3 142.7 265.7 142.5C263.9 141.9 235.7 141.3 234.2 141.7C232.8 142.2 232.6 174.7 233.9 193.3C234.6 203.1 234.9 204.3 237.3 206.7C239.5 208.9 241.1 209.5 247.2 209.9C254.2 210.5 254.5 210.6 254.8 213.2L255.1 215.9L225.7 215.9C197.8 215.9 196.2 215.8 195.7 214ZM632 215C631.2 214.5 627.2 213.2 623.3 212C601 205.6 586 187 581.9 160.5C581.3 156.6 580.5 130.5 580.1 102C579.4 44.2 579.7 46.4 572.2 44.2C570.1 43.5 566.8 43 565.1 43C562.1 43 559.9 40.8 561.4 39.3C562.1 38.5 618 38.6 618.7 39.4C620 40.6 617.9 43 615.5 43C610.8 43 606.4 45.6 604.9 49.1C602.9 54 602.8 153.6 604.9 162.5C608.7 179.1 613.7 188.3 622.9 195.7C629.6 201 633.4 202.7 642 204.6C664 209.3 686.9 200.1 695.8 183C703.6 168 704.5 159.9 704.5 101.5C704.5 56.2 704.3 52.2 702.7 49.2C700.6 45.3 695.9 43 690 43C687.3 43 685.7 42.5 685.3 41.5C685 40.6 685 39.6 685.4 39.3C686.1 38.5 736.9 38.6 737.7 39.3C739.1 40.8 736.9 43 734 43C730 43 725.4 45.4 723.8 48.3C722.8 50 722.3 62.8 721.8 101C721 160.7 720.4 166.1 712.5 182.6C706 196 692.3 207.5 677.1 212.1C673.5 213.3 669.7 214.6 668.8 215.1C666.5 216.3 634 216.2 632 215ZM788.5 215.1C787.4 214.7 783.8 214 780.5 213.6C771.3 212.5 763.3 210 760.4 207.3L757.7 204.8L758.4 189.2C758.9 177.2 759.4 173.1 760.6 172C762 170.7 762.3 170.7 763.6 172.4C764.4 173.5 765 176.6 765 179.2C765 188.6 772.6 197.8 784 202C791.7 204.9 810.8 205.2 816.1 202.6C817.9 201.7 819.8 201 820.4 201C823 201 831 192.6 833.5 187.3C835.9 182.4 836.2 180.7 835.8 173.6C835.2 158.9 830.4 152.8 803.2 132.2C778 113.1 768.3 102.1 763.9 87.7C761.6 80.1 761.5 75.8 763.7 67.3C768.3 48.7 781 38.4 804.1 34.5C814.6 32.7 814.8 32.7 830.6 34.9C839.3 36.2 847.3 37.7 848.4 38.2C850 39.1 850.2 40 849.6 45.9C849.3 49.5 849 56.2 849 60.8C849 68.2 848.8 69.1 847.2 68.8C846.1 68.6 844.8 66.4 843.4 62C839.3 49 831.1 44.5 811.5 44.5C801.2 44.6 798.8 44.9 794.8 46.8C777.9 54.8 775.2 74 788.8 89.2C792.1 93 806.2 103.8 821.6 114.5C835 123.8 848.9 139.6 852.9 150C854.9 155.1 855.8 166.3 855 174C853.3 189.6 839.8 206 824.7 210.9C814.8 214.2 792.4 216.8 788.5 215.1ZM438.5 213.4C418.1 210.7 407.7 207.1 393.7 198.3C384.4 192.4 371.6 178.2 366.3 167.8C359.3 154.1 355.1 137.6 355.1 123.5C355 90.7 376.3 57.2 406.5 42.6C428.9 31.9 458.7 30 485 37.7C490.7 39.3 493.3 40.4 501 44C522.5 54.1 538.6 74.1 544.6 98C547.3 108.9 547.1 132.5 544.2 143C541.4 153.1 539.5 158.2 536.3 164.3C523.4 188.6 500.4 205.8 473.3 211.5C466 213 444.2 214.2 438.5 213.4ZM915.5 213.4C902.4 211.5 892.6 208.5 890.8 205.7C889.9 204.2 889.8 187 890.7 177.7C891.2 171.5 891.5 170.9 893.4 171.2C895.2 171.5 895.6 172.5 896.3 177.9C897.9 190.6 904.2 197.6 918.3 202C927.1 204.8 939.3 204.7 947.9 201.8C964.4 196.3 972.1 179.2 965.8 162.3C963 154.6 954.6 146.3 933 129.9C910.1 112.4 901.1 102.5 896.4 89.5C892.5 78.9 893.7 66.8 899.6 55.1C903.9 46.5 915.3 38.7 929.1 34.9C937.6 32.6 956.5 32.4 965.5 34.5C968.8 35.3 973.4 36 975.7 36C978.7 36 980.2 36.5 980.8 37.7C981.3 38.7 981.5 45.9 981.2 53.8C980.8 66.8 980.6 68 978.9 68C977.6 68 976.8 66.8 975.9 63.7C975.3 61.4 974.3 58.3 973.8 56.8C972.3 52.7 965.8 47.3 960.8 46C958.4 45.3 955.5 44.4 954.2 43.9C950.7 42.5 937.7 42.8 931.5 44.4C923.6 46.5 917.5 51.2 914.4 57.7C912.1 62.3 911.8 64 912.2 69.8C912.5 73.8 913.5 78.2 914.8 80.6C918 86.9 927.7 95.9 941.1 105.1C968.6 124 979.7 135.7 985.2 151.5C987.5 158.2 987.6 173.8 985.3 180.6C980.2 195.8 967.5 207.4 951.6 211.6C945.9 213.1 921.7 214.3 915.5 213.4ZM1138.8 212.9C1136.7 211.6 1138.9 209 1142 209C1147.9 209 1153.7 206.9 1156.8 203.7C1161.1 199.1 1163.8 193.4 1174.1 166C1179.1 152.5 1184.2 139.2 1185.2 136.5C1186.3 133.8 1187.5 130.4 1188 129C1188.5 127.6 1189.8 124 1191 121C1192.2 118 1193.5 114.4 1194 113C1194.5 111.6 1195.8 108 1197 105C1198.2 102 1199.5 98.4 1200 97C1200.5 95.6 1201.8 92 1203 89C1204.2 86 1205.5 82.4 1205.9 81C1206.4 79.6 1207.9 75.6 1209.2 72C1210.6 68.4 1213.2 61.7 1215 57C1225 30.5 1226 29.8 1232.4 45.3C1234.6 50.4 1236.9 55.9 1237.6 57.5C1238.8 60.3 1242.9 70.8 1248.7 86C1250 89.6 1252.5 95.9 1254.2 100C1255.8 104.1 1257.8 109.1 1258.5 111C1259.7 114.4 1262.7 121.9 1268.9 137.2C1270.5 141.2 1275.3 153.3 1279.5 164C1289.3 189 1293.5 197.5 1298.5 202.5C1302.6 206.6 1308.2 209 1313.9 209C1317.3 209 1319.3 211.6 1316.9 213C1315.3 214.1 1270.8 213.1 1269.6 212C1269.2 211.5 1269.5 210.1 1270.4 208.9C1272.8 205.3 1272.7 204.6 1267 191.5C1266.5 190.4 1264.5 185.2 1262.5 180C1260.5 174.8 1258.5 169.6 1258 168.5C1257.5 167.4 1255.9 163.3 1254.5 159.5C1253 155.7 1251.3 151.9 1250.8 151.2C1250 150.3 1243.5 150 1222.2 150.2L1194.6 150.5L1191.7 158.5C1190.1 162.9 1188.5 167.8 1188 169.5C1187.5 171.2 1186.2 175 1185 178C1180.5 189.8 1179.1 194.2 1178.5 199.4C1177.9 204.1 1178.1 205.1 1179.9 206.9C1181.1 208.1 1183.2 209 1184.8 209C1188.6 209 1190.8 210.6 1189.3 212.1C1188 213.4 1140.8 214.1 1138.8 212.9ZM1389.5 213.4C1358.8 208.9 1340.2 194.2 1331.1 167.5C1326.3 153.1 1325.9 148.3 1325.9 102C1325.9 49.8 1325 25.8 1322.7 21.4C1320.8 17.7 1317.3 16 1311.5 16C1309.1 16 1306.5 15.7 1305.6 15.4C1303.9 14.7 1303.4 11 1305 11C1305.5 10.9 1319.5 10.9 1336 10.9C1352.5 10.9 1366.5 10.9 1367 11C1368.6 11 1368.1 14.7 1366.4 15.4C1365.5 15.7 1363.4 16 1361.6 16C1356.7 16 1353.4 19.1 1351.9 25.2C1349.9 32.8 1349.9 132 1351.9 147C1354.5 167.2 1358.6 176.5 1369.5 187.6C1379.7 197.8 1386.6 200.9 1401.3 201.6C1415.1 202.3 1423.1 201.1 1431.8 196.8C1449.6 188.1 1458.8 171.5 1462 142.5C1463.2 131.5 1463.3 39.4 1462.1 29.1C1460.9 19.3 1458.8 17 1449.6 16.1C1442.6 15.4 1439.8 13.8 1441.7 11.9C1442.6 11 1472.8 10.5 1498.2 11C1499.3 11 1500 11.8 1500 12.9C1500 14.4 1499 15 1495.8 15.5C1489.1 16.5 1486 18 1484.2 21.4C1482.7 24.2 1482.4 30.4 1481.9 82C1481.3 143.2 1480.7 151.2 1476 164.5C1474.8 167.8 1473.6 171.4 1473.3 172.5C1472 176.6 1465.8 186 1461 191.3C1452.8 200.3 1440.1 207.8 1427.5 211.2C1420.6 213.1 1396.7 214.5 1389.5 213.4ZM1020 211.2C1019.5 211 1019 210 1019 209C1019 207.7 1020.1 207.1 1023.6 206.5C1034.4 204.9 1034.5 204.2 1034.5 120C1034.5 48.1 1034.4 46.8 1029.7 43.5C1028.5 42.6 1025.4 42 1022.4 42C1017 42 1013.6 40 1015.7 37.9C1016.9 36.7 1012.4 36.7 1060 37.6C1092.9 38.1 1100.8 38 1107.2 36.8C1111.4 35.9 1115.4 35.6 1116 36C1116.9 36.5 1116.9 38.6 1116.1 44.1C1115.6 48.2 1114.8 54.6 1114.5 58.3C1114 63 1113.4 65.3 1112.3 65.7C1110.4 66.4 1109 64.3 1109 60.7C1109 56.2 1106.2 52 1102.2 50.3C1099.5 49.2 1093 48.5 1079 48C1059.8 47.2 1057 47.4 1057 49.1C1056.5 67.3 1057.2 112.6 1057.9 113.3C1058.5 113.9 1067.3 114.1 1080.7 113.8C1098.8 113.5 1103.1 113.1 1105.8 111.7C1107.5 110.7 1109 109.5 1109 109C1109 107.8 1112.7 107.7 1113.4 108.8C1113.6 109.2 1113.2 112.9 1112.4 117C1111.6 121.1 1111 127.7 1111 131.5C1111 135.3 1110.6 139.1 1110.1 139.9C1108.7 142 1106 140.4 1106 137.5C1106 134.3 1103.6 128.5 1101.9 127.5C1098.6 125.4 1087.2 124.1 1072.9 124L1057.3 124L1056.7 143.8C1055.8 171.4 1056.4 187.6 1058.5 192.8C1061.4 200.1 1064.5 201 1085.7 201C1102.3 201 1103.9 200.8 1108 198.8C1113.1 196.2 1116.5 191.6 1117.5 186.2C1118.3 181.2 1119.4 179.6 1121.5 180.4C1123 180.9 1123.2 181.9 1122.6 187.8C1121.6 197.9 1119.2 208.2 1117.5 210C1116.1 211.3 1109.9 211.5 1068.5 211.5C1042.4 211.5 1020.6 211.3 1020 211.2ZM468.3 202.5C471.5 201.7 474.7 201 475.5 201C476.3 201 480 199.6 483.7 197.8C508.9 186 521.2 162.7 521.3 126.5C521.4 113 520.9 109.4 517.2 95.5C514.2 83.8 505.9 69.8 497.1 61.1C489.7 53.9 476.9 46.8 468 44.9C448.2 40.7 432.3 42.3 416.2 50.1C402.3 56.8 392.6 67.9 386 84.4C381.3 96.4 379.7 120.6 382.6 136.1C386.7 158.4 393.6 171.9 407.6 184.9C415.9 192.7 427.8 199.2 437.1 201.1C440.1 201.7 444.1 202.6 446 203C451.9 204.3 462.3 204.1 468.3 202.5ZM1245.1 138.3C1245.9 137.5 1241.3 123 1237.4 114.2C1236.7 112.4 1236 110.5 1236 109.9C1236 109.3 1235.4 107.4 1234.6 105.7C1233.8 103.9 1233 101.6 1232.7 100.5C1232 98 1229.2 90.2 1228.1 87.5C1227.6 86.4 1226.4 83.2 1225.5 80.5C1223.6 75 1222.4 73.3 1221.4 74.3C1220.7 74.9 1216 88.4 1204.8 121.6C1202 129.9 1199.9 137.3 1200.2 138.1C1200.6 139.2 1204.7 139.5 1222.5 139.3C1234.5 139.2 1244.6 138.8 1245.1 138.3ZM271.4 132.1C278.8 130.3 286.1 122.4 289.4 112.5C290.3 109.8 291.3 104 291.6 99.5C293.3 77.2 285.3 60.7 269.2 53.2C263.9 50.7 262.6 50.5 249.2 50.5C237.6 50.5 234.7 50.8 234 52C233.4 52.9 233 69 233 90.6C233 133.4 232.3 130.5 243.1 131.9C251.9 133.1 266.7 133.1 271.4 132.1Z"/></svg></div>
+      <div class="ttl"><h1>Avaliação PLR · Logística</h1><p id="sub">PLR 2º semestre 2026 mês a mês · histórico de feedback do 1º semestre</p></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="tabs hide" id="tabs">
+      <button class="tab on" data-tab="s2">PLR 2º semestre</button>
+      <button class="tab" data-tab="fb">Feedback 1º semestre</button>
+      <button class="tab" data-tab="s1">PLR 1º semestre · fechado</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" id="app">
+  <div class="card" id="login">
+    <h2>Entrar</h2>
+    <p>Use o mesmo e-mail e senha do sistema de avaliação Nine Box.</p>
+    <form id="fLogin">
+      <input type="email" id="lEmail" placeholder="e-mail" autocomplete="username" required>
+      <input type="password" id="lSenha" placeholder="senha" autocomplete="current-password" required>
+      <div class="err" id="lErr"></div>
+      <button class="btn pri" type="submit" style="width:100%;padding:9px">Entrar</button>
+    </form>
+  </div>
+
+  <div id="main" class="hide">
+    <div class="subtabs" id="subtabs"></div>
+    <div class="card filters">
+      <div class="frow">
+        <div class="fld"><label>Colaborador</label><input type="text" id="fBusca" placeholder="nome ou matrícula"></div>
+        <div class="fld"><label>Setor</label><div class="ms" id="msSetor"></div></div>
+        <div class="fld"><label>Situação</label><div class="ms" id="msSit"></div></div>
+        <div class="fld tab-s2"><label>Medalha</label><div class="ms" id="msMed"></div></div>
+        <div class="fld tab-fb"><label>Feedback</label><div class="ms" id="msFb"></div></div>
+        <div class="fld"><button class="btn" id="bLimpar">Limpar filtros</button></div>
+        <div class="fld" style="margin-left:auto"><button class="btn" id="bCsv">Exportar CSV</button> <button class="btn" onclick="print()">Imprimir</button></div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <section id="v-s2"></section>
+    <section id="v-fb" class="hide"></section>
+    <section id="v-s1" class="hide"></section>
+
+    <footer class="card">
+      <h3>Regras de negócio</h3>
+      <p><b>PLR mensal do 2º semestre (jul–dez/2026).</b> Cada colaborador recebe uma <b>medalha por mês</b> (Ouro, Prata ou Bronze). O valor de cada medalha vem da <b>faixa</b> do colaborador, a mesma usada no 1º semestre. No mês, <b>Desempenho = 40%</b> do valor da medalha do colaborador e <b>Rede = 60%</b> do valor, na faixa do colaborador, da medalha que a rede atingiu no mês. <b>Total do semestre</b> = soma de Desempenho e Rede dos seis meses.</p>
+      <p><b>Mês que conta.</b> O mês entra no cálculo quando o colaborador foi <b>admitido até o dia 15</b>, <b>não foi desligado até o dia 15</b> e <b>não estava afastado no dia 15</b>. Mês que não conta aparece como <b>·</b> e não recebe valor, mesmo com medalha lançada.</p>
+      <p><b>Faixa dos novos integrantes.</b> Quem não foi avaliado no 1º semestre recebe a faixa dos já avaliados com cargo e salário equivalentes. Os nove incluídos (aprendizes, ajudantes, operador de empilhadeira e auxiliar de limpeza) ficaram na <b>faixa operacional: Bronze R$ 150 · Prata R$ 200 · Ouro R$ 250</b>, a faixa dos salários de R$ 1.621 a R$ 3.774 no 1º semestre. A faixa pode ser ajustada no detalhe do colaborador.</p>
+      <p><b>% do teto</b> = total pago ÷ (6 × valor da medalha Ouro), como no 1º semestre. <b>% salário</b> = total pago ÷ salário atual, só para quem tem permissão de ver salário.</p>
+      <p><b>Situação.</b> <b>Efetivo</b>, <b>Afastado</b> (com início e fim) ou <b>Desligado</b> (com data). Alterar a situação recalcula os meses que contam. O 1º semestre está <b>fechado</b> e aparece só para consulta.</p>
+    </footer>
+  </div>
+</div>
+
+<div class="ov" id="ov"><div class="mdl" id="mdl"></div></div>
+<div id="tip"></div><div id="toast"></div>
+
+<script>
+'use strict';
+/* ====================== configuração ====================== */
+const SUPA = {url:'https://xzalsjfnrmdlybjnsjiy.supabase.co', key:'sb_publishable_3elgeLB6Q4rJEtgGWuwnIg_TWt8oIuY'};
+const CICLO = '2026-S2';
+const MESES_S2 = ['Jul','Ago','Set','Out','Nov','Dez'];
+const MESES_S1 = ['Jan','Fev','Mar','Abr','Mai','Jun'];
+const MEDS = ['Ouro','Prata','Bronze'];
+const SIT = ['Efetivo','Afastado','Desligado'];
+const SETOR_NOME = {EC:'Estoque Central', Ecomm:'E-commerce', MP:'Matéria-prima', Hotelaria:'Hotelaria', 'Logística':'Logística', ADM:'Administrativo'};
+const NB_CRIT = [['exec','Execução'],['tec','Perfil técnico'],['colab','Colaboração'],['resp','Responsabilidade']];
+const GT_CRIT = [['entrega','Entrega'],['dominio','Domínio'],['pessoas','Pessoas'],['autonomia','Autonomia'],['conduta','Conduta']];
+const POT_CRIT = [['desafio','Assumir desafios'],['aprende','Aprende rápido'],['aderencia','Aderência à trilha']];
+const TRILHA = {G:'Gestão',T:'Técnica',M:'Maestria'};
+const V = {'Baixo':1,'Médio':2,'Bom':3,'Ótimo':4};
+
+/* ====================== utilitários ====================== */
+const $ = s => document.querySelector(s);
+const nf0 = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
+const nf2 = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl = n => 'R$ ' + nf0.format(Math.round(n||0));
+const brl2 = n => 'R$ ' + nf2.format(n||0);
+const pct = n => (isFinite(n)? (100*n).toLocaleString('pt-BR',{maximumFractionDigits:1}) : '0') + '%';
+const esc = s => (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dBr = iso => iso ? String(iso).slice(0,10).split('-').reverse().join('/') : '—';
+const ini = n => { const p=(n||'').trim().split(/\s+/); return ((p[0]||'')[0]||'') + ((p.length>1?p[p.length-1]:'')[0]||''); };
+const norm = s => (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();
+const soma = a => (a||[]).reduce((x,y)=>x+(+y||0),0);
+function toast(t){ const e=$('#toast'); e.textContent=t; e.style.display='block'; clearTimeout(toast.h); toast.h=setTimeout(()=>e.style.display='none',2600); }
+
+/* ====================== camada Supabase (REST, sem biblioteca) ====================== */
+const SES_KEY = 'trousseau_plr_sessao';
+let SES = null;
+try { SES = JSON.parse(sessionStorage.getItem(SES_KEY)||'null'); } catch(e){ SES=null; }
+function guardarSessao(j){
+  SES = {at:j.access_token, rt:j.refresh_token, exp:Date.now() + (j.expires_in||3600)*1000 - 60000, uid:j.user && j.user.id, email:j.user && j.user.email};
+  sessionStorage.setItem(SES_KEY, JSON.stringify(SES));
+}
+async function auth(grant, body){
+  const r = await fetch(SUPA.url+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:SUPA.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error_description || j.msg || 'Falha de autenticação');
+  guardarSessao(j); return j;
+}
+/* Dentro do Nine Box (mesmo endereço): usa a sessão do próprio sistema, que a
+   biblioteca do Supabase do Nine Box mantém renovada. Esta tela nunca renova o
+   token sozinha nesse modo, para não invalidar a sessão do sistema. */
+const EMBED = new URLSearchParams(location.search).has('embed') && window.parent !== window;
+async function sessaoNineBox(){
+  let sbp = null;
+  try{ sbp = window.parent.eval('typeof sb !== "undefined" ? sb : null'); }catch(e){}
+  if(sbp && sbp.auth){
+    const r = await sbp.auth.getSession();
+    const s = r && r.data && r.data.session;
+    if(s) return {at:s.access_token, uid:s.user.id, email:s.user.email, exp:Infinity};
+  }
+  try{
+    const k = Object.keys(localStorage).find(k => /^sb-.*-auth-token$/.test(k));
+    const s = k && JSON.parse(localStorage.getItem(k));
+    if(s && s.access_token && (s.expires_at||0)*1000 > Date.now()) return {at:s.access_token, uid:s.user && s.user.id, email:s.user && s.user.email, exp:Infinity};
+  }catch(e){}
+  throw new Error('Entre no Nine Box com seu e-mail e senha para usar a PLR.');
+}
+async function token(){
+  if(EMBED){ SES = await sessaoNineBox(); return SES.at; }
+  if(!SES) throw new Error('Sessão expirada');
+  if(Date.now() > SES.exp) await auth('refresh_token',{refresh_token:SES.rt});
+  return SES.at;
+}
+async function api(path, opt){
+  opt = opt || {};
+  const r = await fetch(SUPA.url+'/rest/v1/'+path,{method:opt.method||'GET',
+    headers:{apikey:SUPA.key, Authorization:'Bearer '+await token(), 'Content-Type':'application/json'},
+    body:opt.body?JSON.stringify(opt.body):undefined});
+  const txt = await r.text(); let j=null; try{ j = txt?JSON.parse(txt):null; }catch(e){}
+  if(!r.ok) throw new Error((j && (j.message||j.hint)) || ('Erro '+r.status));
+  return j;
+}
+const rpc = (fn, args) => api('rpc/'+fn,{method:'POST',body:args});
+function sair(){ sessionStorage.removeItem(SES_KEY); SES=null; location.reload(); }
+
+/* ====================== estado ====================== */
+let PERFIL = null, AVAL = null, PESSOAS = [], SAL = {}, PC = null, S1 = {}, S2 = null, FOTOS = {}, ATUALIZADO = null;
+let TAB = 's2';
+const F = {busca:'', setor:new Set(), sit:new Set(), med:new Set(), fb:new Set()};
+const SORT = {s2:{k:'nome',d:1}, s1:{k:'nome',d:1}};
+
+const podePlr = () => PERFIL && (PERFIL.ver_plr || PERFIL.ver_salario);
+const editaPlr = () => PERFIL && PERFIL.ver_salario && PERFIL.pode_editar;
+const editaSit = () => PERFIL && PERFIL.pode_editar;
+const verSal = () => PERFIL && PERFIL.ver_salario;
+
+async function carregar(){
+  const docs = await api('documento?select=chave,dados,versao,atualizado_em');
+  const por = {}; (docs||[]).forEach(d => por[d.chave]=d);
+  if(!por.avaliacao) throw new Error('Documento de avaliação não encontrado.');
+  AVAL = por.avaliacao.dados;
+  ATUALIZADO = [por.avaliacao, por.plr_ciclos].filter(Boolean).map(d=>d.atualizado_em).sort().pop();
+  let lista = AVAL.pessoas || [];
+  if(PERFIL.papel === 'setor' && PERFIL.setores && PERFIL.setores.length) lista = lista.filter(p => PERFIL.setores.includes(p.setor));
+  PESSOAS = lista.map(p => Object.assign({}, p, {situacao: p.situacao || 'Efetivo'}));
+  SAL = {}; if(por.remuneracao) (por.remuneracao.dados.pessoas||[]).forEach(m => SAL[m.id]=m.sal);
+  PC = por.plr_ciclos ? por.plr_ciclos.dados : null;
+  S1 = {}; S2 = null;
+  if(PC){
+    ((PC.ciclos['2026-S1']||{}).pessoas||[]).forEach(x => S1[x.id]=x);
+    S2 = PC.ciclos[CICLO] || null;
+  }
+  if(por.fotos && por.fotos.dados && por.fotos.dados.imagens){
+    FOTOS = {}; Object.entries(por.fotos.dados.imagens).forEach(([k,v]) => FOTOS[norm(k)] = v);
+  }
+}
+function s2De(id){ return S2 ? (S2.pessoas||[]).find(x => x.id===id) : null; }
+function aplicarCiclo(c){ if(c){ S2 = c; if(PC) PC.ciclos[CICLO] = c; } }
+
+/* ====================== filtros ====================== */
+function opcoes(){
+  return {
+    setor: [...new Set(PESSOAS.map(p=>p.setor))].sort().map(s => [s, SETOR_NOME[s]||s]),
+    sit: SIT.map(s=>[s,s]),
+    med: [['pend','Com mês sem medalha'],['Ouro','Tem Ouro'],['Prata','Tem Prata'],['Bronze','Tem Bronze'],['zero','Sem valor no semestre']],
+    fb: [['sim','Feedback registrado'],['nao','Sem feedback'],['novo','Não avaliado no 1º semestre']]
+  };
+}
+function montarMs(id, chave, rotulo){
+  const el = document.getElementById(id), op = opcoes()[chave], sel = F[chave];
+  const txt = sel.size===0 ? 'Todas' : sel.size===1 ? (op.find(o=>o[0]===[...sel][0])||['',''])[1] : sel.size+' selecionados';
+  el.innerHTML = `<button type="button">${esc(txt)}</button><div class="pn">${op.map(o =>
+    `<label><input type="checkbox" value="${esc(o[0])}" ${sel.has(o[0])?'checked':''}> ${esc(o[1])}</label>`).join('')}<a data-limpa="1">Limpar seleção</a></div>`;
+  el.querySelector('button').onclick = e => { e.stopPropagation(); document.querySelectorAll('.ms.open').forEach(m=>{ if(m!==el) m.classList.remove('open'); }); el.classList.toggle('open'); };
+  el.querySelector('.pn').onclick = e => e.stopPropagation();
+  el.querySelectorAll('input').forEach(i => i.onchange = () => { i.checked ? sel.add(i.value) : sel.delete(i.value); renderTudo(true); });
+  el.querySelector('[data-limpa]').onclick = () => { sel.clear(); renderTudo(); };
+}
+document.addEventListener('click', () => document.querySelectorAll('.ms.open').forEach(m=>m.classList.remove('open')));
+function montarFiltros(manterAberto){
+  const aberto = manterAberto ? [...document.querySelectorAll('.ms.open')].map(e=>e.id) : [];
+  montarMs('msSetor','setor'); montarMs('msSit','sit'); montarMs('msMed','med'); montarMs('msFb','fb');
+  aberto.forEach(id => document.getElementById(id).classList.add('open'));
+  const op = opcoes(), chips = [];
+  if(F.busca) chips.push(['busca', null, 'Busca: '+F.busca]);
+  ['setor','sit','med','fb'].forEach(k => {
+    if((k==='med' && TAB!=='s2') || (k==='fb' && TAB!=='fb')) return;
+    F[k].forEach(v => chips.push([k, v, (op[k].find(o=>o[0]===v)||[v,v])[1]]));
+  });
+  $('#chips').innerHTML = chips.map(c => `<span class="chip">${esc(c[2])}<b data-k="${c[0]}" data-v="${esc(c[1]||'')}">×</b></span>`).join('');
+  $('#chips').querySelectorAll('b').forEach(b => b.onclick = () => {
+    if(b.dataset.k==='busca'){ F.busca=''; $('#fBusca').value=''; } else F[b.dataset.k].delete(b.dataset.v);
+    renderTudo();
+  });
+  document.querySelectorAll('.tab-s2').forEach(e => e.classList.toggle('hide', TAB!=='s2'));
+  document.querySelectorAll('.tab-fb').forEach(e => e.classList.toggle('hide', TAB!=='fb'));
+}
+function passa(p){
+  if(F.busca){ const b = norm(F.busca); if(!norm(p.nome).includes(b) && !String(p.matricula||'').includes(F.busca.trim())) return false; }
+  if(F.setor.size && !F.setor.has(p.setor)) return false;
+  if(F.sit.size && !F.sit.has(p.situacao)) return false;
+  if(TAB==='s2' && F.med.size){
+    const x = s2De(p.id); if(!x) return false;
+    const ok = [...F.med].some(m => m==='pend' ? x.conta.some((c,i)=>c && !x.medMes[i])
+                              : m==='zero' ? !(+x.total>0) : x.medMes.some((md,i)=>md===m && x.conta[i]));
+    if(!ok) return false;
+  }
+  if(TAB==='fb' && F.fb.size){
+    const h = (p.hist||{})['2026-S1'];
+    const st = !h ? 'novo' : (h.fbFeito ? 'sim' : 'nao');
+    if(!F.fb.has(st)) return false;
+  }
+  return true;
+}
+
+/* ====================== cálculo (espelho do banco, só para exibição) ====================== */
+function linhaS2(p){
+  const x = s2De(p.id) || {medVal:{Ouro:0,Prata:0,Bronze:0}, medMes:[null,null,null,null,null,null], conta:[false,false,false,false,false,false], des:[0,0,0,0,0,0], rede:[0,0,0,0,0,0], total:0};
+  const tDes = soma(x.des), tRede = soma(x.rede), total = tDes + tRede;
+  const teto = 6 * (+x.medVal.Ouro||0), sal = SAL[p.id];
+  return {p, x, tDes, tRede, total, teto, sal,
+    mConta: x.conta.filter(Boolean).length,
+    mDes: x.des.filter(v=>+v>0).length,
+    pend: x.conta.filter((c,i)=>c && !x.medMes[i]).length,
+    pTeto: teto ? total/teto : 0, pSal: sal ? total/sal : null};
+}
+function motivoMes(p, i){
+  const d = new Date(Date.UTC(2026, 6+i, 15)), iso = d.toISOString().slice(0,10);
+  if(p.adm && p.adm > iso) return 'Admitido em '+dBr(p.adm)+' (depois do dia 15)';
+  if(p.desligEm && p.desligEm <= iso) return 'Desligado em '+dBr(p.desligEm);
+  if(p.afastIni && p.afastIni <= iso && (!p.afastFim || p.afastFim >= iso)) return 'Afastado de '+dBr(p.afastIni)+' a '+(p.afastFim?dBr(p.afastFim):'sem data de retorno');
+  return 'Mês não conta';
+}
+function faixas(){
+  /* faixas de medalha praticadas no 1º semestre, com o intervalo salarial de quem estava nelas */
+  const m = new Map();
+  AVAL.pessoas.forEach(p => { const x = S1[p.id]; if(!x || !x.medVal) return;
+    const k = [x.medVal.Bronze,x.medVal.Prata,x.medVal.Ouro].join('/');
+    const o = m.get(k) || {mv:x.medVal, n:0, sal:[], cargos:new Set()};
+    o.n++; if(SAL[p.id]) o.sal.push(SAL[p.id]); o.cargos.add(p.cargo); m.set(k,o); });
+  return [...m.values()].sort((a,b)=>a.mv.Ouro-b.mv.Ouro);
+}
+
+/* ====================== render: PLR 2º semestre ====================== */
+const avatar = p => { const f = FOTOS[norm(p.nome)]; return `<div class="av">${f?`<img src="${f}" alt="">`:esc(ini(p.nome))}</div>`; };
+const tagSit = p => `<span class="tag t-${p.situacao}">${p.situacao}${p.situacao==='Desligado'&&p.desligEm?' '+dBr(p.desligEm):''}</span>`;
+function selMed(cls, val, attrs, dis){
+  return `<select class="med ${cls} ${val||''}" ${attrs} ${dis?'disabled':''}><option value="">—</option>${MEDS.map(m=>`<option ${val===m?'selected':''}>${m}</option>`).join('')}</select>`;
+}
+function renderS2(){
+  const v = $('#v-s2');
+  if(!podePlr()){ v.innerHTML = '<div class="aviso">Seu perfil não tem acesso aos valores de PLR. A aba de Feedback do 1º semestre continua disponível.</div>'; return; }
+  if(!S2){ v.innerHTML = '<div class="aviso">O ciclo de PLR do 2º semestre ainda não foi aberto no banco (documento plr_ciclos).</div>'; return; }
+  const L = PESSOAS.filter(passa).map(linhaS2);
+  const ord = SORT.s2, get = {nome:r=>r.p.nome, cargo:r=>r.p.cargo, setor:r=>r.p.setor, sal:r=>r.sal||0, faixa:r=>+r.x.medVal.Ouro, mDes:r=>r.mDes, tDes:r=>r.tDes, tRede:r=>r.tRede, total:r=>r.total, pSal:r=>r.pSal||0, pTeto:r=>r.pTeto, sit:r=>r.p.situacao, fb:r=>r.x.feedback||''};
+  L.sort((a,b)=>{ const x=get[ord.k](a), y=get[ord.k](b); return (x>y?1:x<y?-1:0)*ord.d; });
+  const tot = k => soma(L.map(r=>r[k]));
+  const tDes = tot('tDes'), tRede = tot('tRede'), total = tDes+tRede, teto = tot('teto');
+  const nSit = s => L.filter(r=>r.p.situacao===s).length;
+  const pend = tot('pend');
+  const mesDes = MESES_S2.map((m,i)=>soma(L.map(r=>r.x.des[i]))), mesRede = MESES_S2.map((m,i)=>soma(L.map(r=>r.x.rede[i])));
+  const mx = Math.max(1,...mesDes.map((d,i)=>d+mesRede[i]));
+  const dist = MEDS.map(m => ({m, n: soma(L.map(r=>r.x.medMes.filter((md,i)=>md===m && r.x.conta[i]).length))}));
+  const nMesConta = tot('mConta'), mxD = Math.max(1, nMesConta);
+  const rede = S2.redeMes || [];
+  const ed = editaPlr();
+
+  v.innerHTML = `
+  <div class="sec">Grandes números · ${L.length} colaboradores no filtro</div>
+  <div class="clusters">
+    <div class="cluster"><h4>Quadro <span>${L.length} pessoas</span></h4><div class="kpis">
+      <div class="kpi" data-k="todos"><div class="l">Colaboradores</div><div class="v">${L.length}</div><div class="s">${nSit('Efetivo')} efetivos · ${nSit('Afastado')} afastados · ${nSit('Desligado')} desligados</div></div>
+      <div class="kpi" data-k="desl" style="border-top-color:var(--late)"><div class="l">Desligados</div><div class="v">${nSit('Desligado')}</div><div class="s">recebem só os meses trabalhados até o dia 15</div></div>
+      <div class="kpi" data-k="pend" style="border-top-color:var(--sand)"><div class="l">Meses sem medalha</div><div class="v">${pend}</div><div class="s">de ${nMesConta} meses que contam</div></div>
+    </div></div>
+    <div class="cluster"><h4>PLR 2º semestre <span>${brl(total)} · ${pct(teto?total/teto:0)} do teto</span></h4><div class="kpis">
+      <div class="kpi" data-k="des"><div class="l">Desempenho · 40%</div><div class="v m">${brl(tDes)}</div><div class="s">${pct(total?tDes/total:0)} do total</div></div>
+      <div class="kpi" data-k="rede" style="border-top-color:var(--nf)"><div class="l">Rede · 60%</div><div class="v m">${brl(tRede)}</div><div class="s">${pct(total?tRede/total:0)} do total · ${rede.filter(Boolean).length} de 6 meses com medalha</div></div>
+      <div class="kpi" data-k="total" style="border-top-color:var(--ok)"><div class="l">Total da PLR</div><div class="v m">${brl(total)}</div><div class="s">teto ${brl(teto)} (6 × Ouro)</div></div>
+    </div></div>
+  </div>
+
+  <div class="sec">Medalha da rede por mês</div>
+  <div class="card pnl"><div class="sub" style="margin-top:0">A medalha que a rede atingiu no mês. Vale 60% do valor dessa medalha na faixa de cada colaborador. ${ed?'Altere aqui e todo o quadro é recalculado.':''}</div>
+    <div class="rede">${MESES_S2.map((m,i)=>`<div class="m"><div class="n">${m}</div>${selMed('', rede[i], `data-rede="${i}"`, !ed)}<div class="x">${brl(mesRede[i])} no mês</div></div>`).join('')}</div>
+  </div>
+
+  <div class="grid" style="margin-top:12px">
+    <div class="card pnl"><h3>PLR por mês</h3><div class="sub">Desempenho + Rede, quadro filtrado</div>
+      <div class="cols">${MESES_S2.map((m,i)=>{ const t=mesDes[i]+mesRede[i];
+        return `<div class="col" data-mes="${i}" data-tip="${m}: Desempenho ${brl(mesDes[i])} · Rede ${brl(mesRede[i])}"><div class="vt">${brl(t)}</div>
+        <div class="stk" style="height:${88*t/mx}%"><div class="sg" style="height:${t?100*mesDes[i]/t:0}%;background:var(--accent)"></div><div class="sg" style="height:${t?100*mesRede[i]/t:0}%;background:var(--nf)"></div></div><div class="lb">${m}</div></div>`; }).join('')}</div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Desempenho 40%</span><span><i style="background:var(--nf)"></i>Rede 60%</span></div>
+    </div>
+    <div class="card pnl"><h3>Medalhas lançadas</h3><div class="sub">Em meses que contam · ${nMesConta} meses no quadro filtrado</div>
+      ${dist.map(d=>`<div class="bar" data-med="${d.m}"><div class="lb">${d.m}</div><div class="tr"><div class="fl" style="width:${100*d.n/mxD}%;background:var(--${d.m.toLowerCase()})">${100*d.n/mxD>26?d.n:''}</div></div><div class="vv">${d.n} · ${pct(d.n/mxD)}</div></div>`).join('')}
+      <div class="bar" data-med="pend"><div class="lb">Sem medalha</div><div class="tr"><div class="fl" style="width:${100*pend/mxD}%;background:var(--sand)">${100*pend/mxD>26?pend:''}</div></div><div class="vv">${pend} · ${pct(pend/mxD)}</div></div>
+    </div>
+    <div class="card pnl"><h3>Faixas de medalha</h3><div class="sub">Praticadas no 1º semestre · base para os novos integrantes</div>
+      <table><thead><tr><th>Bronze</th><th>Prata</th><th>Ouro</th><th class="n">Pessoas S1</th><th class="n">Salários</th></tr></thead><tbody>
+      ${faixas().map(f=>`<tr><td><span class="tag t-Bronze">${brl(f.mv.Bronze)}</span></td><td><span class="tag t-Prata">${brl(f.mv.Prata)}</span></td><td><span class="tag t-Ouro">${brl(f.mv.Ouro)}</span></td><td class="n">${f.n}</td><td class="n" data-tip="${esc([...f.cargos].join(' · '))}">${verSal()&&f.sal.length?brl(Math.min(...f.sal))+' a '+brl(Math.max(...f.sal)):'—'}</td></tr>`).join('')}
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="sec">Memória de cálculo por colaborador · 2º semestre</div>
+  <div class="card"><div class="tw"><table id="tS2"><thead><tr>
+    <th data-s="nome">Colaborador</th><th data-s="cargo">Cargo</th><th data-s="setor">Setor</th>
+    ${verSal()?'<th data-s="sal" class="n">Salário</th>':''}<th data-s="faixa">Faixa B / P / O</th>
+    ${MESES_S2.map(m=>`<th class="c">${m}</th>`).join('')}${ed?'<th class="c">Todos</th>':''}
+    <th data-s="mDes" class="n">Meses Des</th><th data-s="tDes" class="n">Total Des</th><th data-s="tRede" class="n">Total Rede</th><th data-s="total" class="n">Total 2ºS</th>
+    ${verSal()?'<th data-s="pSal" class="n">% salário</th>':''}<th data-s="pTeto" class="n">% do teto</th>
+    <th data-s="fb">Feedback PLR 2º semestre</th>
+  </tr></thead><tbody>
+  ${L.map(r=>`<tr class="row" data-id="${r.p.id}">
+    <td><div class="who" data-pessoa="${r.p.id}">${avatar(r.p)}<div><div class="nm">${esc(r.p.nome)}</div><div>${tagSit(r.p)}${r.x.faixaRef&&!S1[r.p.id]?' <span class="tag t-pend" data-tip="'+esc(r.x.faixaRef)+'">novo</span>':''}</div></div></div></td>
+    <td style="color:var(--ink2);font-size:12px">${esc(r.p.cargo)}</td><td style="font-size:12px">${esc(SETOR_NOME[r.p.setor]||r.p.setor)}</td>
+    ${verSal()?`<td class="n mono">${r.sal?brl(r.sal):'—'}</td>`:''}
+    <td class="mono" style="font-size:11.5px">${r.x.medVal.Bronze} / ${r.x.medVal.Prata} / ${r.x.medVal.Ouro}</td>
+    ${MESES_S2.map((m,i)=> r.x.conta[i]
+      ? `<td class="c">${selMed('', r.x.medMes[i], `data-med-id="${r.p.id}" data-mes="${i}" data-tip="${m}: Des ${brl2(r.x.des[i])} · Rede ${brl2(r.x.rede[i])}"`, !ed)}</td>`
+      : `<td class="c"><span class="nao" data-tip="${esc(motivoMes(r.p,i))}">·</span></td>`).join('')}
+    ${ed?`<td class="c"><select class="sm" data-todos="${r.p.id}"><option value="">aplicar…</option>${MEDS.map(m=>`<option>${m}</option>`).join('')}<option value="__limpa">limpar</option></select></td>`:''}
+    <td class="n mono">${r.mDes}</td><td class="n mono">${brl(r.tDes)}</td><td class="n mono">${brl(r.tRede)}</td><td class="n mono"><b>${brl(r.total)}</b></td>
+    ${verSal()?`<td class="n mono">${r.pSal==null?'—':pct(r.pSal)}</td>`:''}<td class="n mono">${pct(r.pTeto)}</td>
+    <td class="fbcell">${ed
+      ? `<textarea class="fbk" data-fb="${r.p.id}" placeholder="Digite o feedback do semestre…" maxlength="4000">${esc(r.x.feedback||'')}</textarea><div class="fbst" id="fbst-${r.p.id}">${fbStatus(r.x)}</div>`
+      : `<div style="max-width:300px;white-space:pre-wrap;font-size:12.5px">${r.x.feedback?esc(r.x.feedback):'<span style="color:var(--ink3)">—</span>'}</div><div class="fbst">${fbStatus(r.x)}</div>`}</td>
+  </tr>`).join('')}
+  </tbody><tfoot><tr><td colspan="${3+(verSal()?1:0)+1}"><b>Total · ${L.length} colaboradores</b></td>
+    ${MESES_S2.map((m,i)=>`<td class="c mono" style="font-size:11px">${brl(mesDes[i]+mesRede[i])}</td>`).join('')}${ed?'<td></td>':''}
+    <td></td><td class="n mono"><b>${brl(tDes)}</b></td><td class="n mono"><b>${brl(tRede)}</b></td><td class="n mono"><b>${brl(total)}</b></td>${verSal()?'<td></td>':''}<td class="n mono">${pct(teto?total/teto:0)}</td>
+    <td class="fbst">${L.filter(r=>r.x.feedback).length} de ${L.length} com feedback</td></tr></tfoot></table></div></div>`;
+
+  v.querySelectorAll('#tS2 th[data-s]').forEach(th => th.onclick = () => { const k=th.dataset.s; SORT.s2 = {k, d: SORT.s2.k===k ? -SORT.s2.d : 1}; renderS2(); });
+  v.querySelectorAll('select[data-med-id]').forEach(s => s.onchange = () => salvarMedalha(+s.dataset.medId, +s.dataset.mes, s.value||null, s));
+  v.querySelectorAll('textarea[data-fb]').forEach(t => {
+    t.oninput = () => { t.classList.remove('ok','erro'); $('#fbst-'+t.dataset.fb).textContent = 'não salvo · grava ao sair do campo'; };
+    t.onchange = () => salvarFeedback(+t.dataset.fb, t);
+  });
+  v.querySelectorAll('select[data-rede]').forEach(s => s.onchange = () => salvarRede(+s.dataset.rede, s.value||null, s));
+  v.querySelectorAll('select[data-todos]').forEach(s => s.onchange = () => { if(!s.value) return; salvarTodos(+s.dataset.todos, s.value==='__limpa'?null:s.value, s); });
+  v.querySelectorAll('[data-pessoa]').forEach(e => e.onclick = () => abrirPessoa(+e.dataset.pessoa));
+  v.querySelectorAll('.kpi').forEach(k => k.onclick = () => drillS2(k.dataset.k, L));
+  v.querySelectorAll('.col').forEach(c => c.onclick = () => drillMes(+c.dataset.mes, L));
+  v.querySelectorAll('.bar[data-med]').forEach(b => b.onclick = () => drillMed(b.dataset.med, L));
+}
+
+/* ====================== gravação ====================== */
+async function gravar(el, fn, args, msg){
+  const row = el && el.closest('tr, .m, .frm'); if(row) row.classList.add('saving');
+  try{ const c = await rpc(fn, args); aplicarCiclo(c); toast(msg); }
+  catch(e){ toast('Não gravou: '+e.message); }
+  finally{ renderS2(); if($('#ov').classList.contains('on') && PESSOA_ABERTA) abrirPessoa(PESSOA_ABERTA); }
+}
+const salvarMedalha = (id, mes, med, el) => gravar(el, 'plr_set_medalha', {p_ciclo:CICLO, p_id:id, p_mes:mes, p_medalha:med}, 'Medalha de '+MESES_S2[mes]+' gravada');
+const salvarTodos = (id, med, el) => gravar(el, 'plr_set_medalha_todos', {p_ciclo:CICLO, p_id:id, p_medalha:med}, med ? med+' aplicado aos seis meses' : 'Medalhas limpas');
+function fbStatus(x){
+  if(!x || !x.feedback) return '';
+  const quem = (x.feedbackPor||'').split('@')[0], em = x.feedbackEm ? dBr(x.feedbackEm.slice(0,10)) + ' ' + x.feedbackEm.slice(11,16) : '';
+  return 'salvo' + (quem?' por '+esc(quem):'') + (em?' em '+em:'');
+}
+async function salvarFeedback(id, t){
+  const st = $('#fbst-'+id); if(st) st.textContent = 'gravando…';
+  try{
+    const c = await rpc('plr_set_feedback', {p_ciclo:CICLO, p_id:id, p_texto:t.value});
+    aplicarCiclo(c);                         /* sem redesenhar a tabela: não perde o que está sendo digitado em outro campo */
+    const x = s2De(id); t.classList.add('ok'); if(st) st.innerHTML = fbStatus(x) || 'feedback apagado';
+    const ft = document.querySelector('#tS2 tfoot .fbst');
+    if(ft){ const vis = [...document.querySelectorAll('#tS2 tbody tr')].map(tr=>s2De(+tr.dataset.id)); ft.textContent = vis.filter(v=>v&&v.feedback).length+' de '+vis.length+' com feedback'; }
+  }catch(e){ t.classList.add('erro'); if(st) st.textContent = 'Não gravou: '+e.message; }
+}
+const salvarRede = (mes, med, el) => gravar(el, 'plr_set_rede', {p_ciclo:CICLO, p_mes:mes, p_medalha:med}, 'Medalha da rede de '+MESES_S2[mes]+' gravada · quadro recalculado');
+
+/* ====================== detalhe do colaborador ====================== */
+let PESSOA_ABERTA = null;
+function abrirPessoa(id){
+  const p = PESSOAS.find(x=>x.id===id); if(!p) return;
+  PESSOA_ABERTA = id;
+  const r = podePlr() && S2 ? linhaS2(p) : null, s1 = S1[id], h1 = (p.hist||{})['2026-S1'];
+  const ed = editaPlr(), es = editaSit();
+  $('#mdl').innerHTML = `<div class="mh">${avatar(p)}<div><h2>${esc(p.nome)}</h2><p>${esc(p.cargo)} · ${esc(SETOR_NOME[p.setor]||p.setor)} · matrícula ${esc(p.matricula||'—')} · admissão ${dBr(p.adm)} · ${tagSit(p)}</p></div><button class="x" data-fechar>×</button></div>
+  <div class="mb">
+    ${r?`<div class="sec" style="margin-top:0">Memória de cálculo · 2º semestre</div>
+    <table><thead><tr><th>Mês</th><th>Conta?</th><th>Medalha</th><th class="n">Valor medalha</th><th class="n">Des (40%)</th><th>Rede</th><th class="n">Rede (60%)</th><th class="n">Total mês</th></tr></thead><tbody>
+    ${MESES_S2.map((m,i)=>{ const md=r.x.medMes[i], rd=(S2.redeMes||[])[i];
+      return `<tr><td>${m}</td><td>${r.x.conta[i]?'sim':'<span style="color:var(--late)">não</span> <span style="color:var(--ink3);font-size:11px">'+esc(motivoMes(p,i))+'</span>'}</td>
+      <td>${md?`<span class="tag t-${md}">${md}</span>`:'<span class="tag t-pend">—</span>'}</td><td class="n mono">${md?brl(r.x.medVal[md]):'—'}</td>
+      <td class="n mono">${brl2(r.x.des[i])}</td><td>${rd?`<span class="tag t-${rd}">${rd}</span>`:'—'}</td><td class="n mono">${brl2(r.x.rede[i])}</td><td class="n mono"><b>${brl2(+r.x.des[i]+ +r.x.rede[i])}</b></td></tr>`; }).join('')}
+    </tbody><tfoot><tr><td colspan="4"><b>Total do semestre</b></td><td class="n mono"><b>${brl2(r.tDes)}</b></td><td></td><td class="n mono"><b>${brl2(r.tRede)}</b></td><td class="n mono"><b>${brl2(r.total)}</b></td></tr></tfoot></table>
+    <p style="font-size:11.5px;color:var(--ink2);margin-top:6px">Faixa: Bronze ${brl(r.x.medVal.Bronze)} · Prata ${brl(r.x.medVal.Prata)} · Ouro ${brl(r.x.medVal.Ouro)}${r.x.faixaRef?' · '+esc(r.x.faixaRef):s1?' · mesma faixa do 1º semestre':''}. % do teto ${pct(r.pTeto)}${r.pSal!=null?' · % do salário '+pct(r.pSal):''}.</p>
+    ${ed?`<div class="frm"><b style="font-size:12px;align-self:center">Ajustar faixa</b>
+      <label>Bronze<br><input type="number" id="fxB" value="${r.x.medVal.Bronze}"></label><label>Prata<br><input type="number" id="fxP" value="${r.x.medVal.Prata}"></label><label>Ouro<br><input type="number" id="fxO" value="${r.x.medVal.Ouro}"></label>
+      <button class="btn" id="bFx">Gravar faixa</button></div>`:''}
+    <div class="sec">Feedback PLR 2º semestre</div>
+    ${ed?`<textarea class="fbk" id="mdFb" style="width:100%;min-height:90px" maxlength="4000" placeholder="Digite o feedback do semestre…">${esc(r.x.feedback||'')}</textarea><div class="fbst" id="fbst-md" style="max-width:none">${fbStatus(r.x)}</div>`
+        :`<p style="white-space:pre-wrap">${r.x.feedback?esc(r.x.feedback):'<span style="color:var(--ink3)">sem feedback registrado</span>'}</p><div class="fbst">${fbStatus(r.x)}</div>`}`:''}
+    <div class="sec">Situação</div>
+    ${es?`<div class="frm" style="margin-top:0"><label>Situação<br><select id="stS">${SIT.map(s=>`<option ${p.situacao===s?'selected':''}>${s}</option>`).join('')}</select></label>
+      <label id="stDw">Desligado em<br><input type="date" id="stD" value="${p.desligEm||''}"></label>
+      <label id="stAw1">Afastado de<br><input type="date" id="stA1" value="${p.afastIni||''}"></label>
+      <label id="stAw2">até (vazio = sem retorno)<br><input type="date" id="stA2" value="${p.afastFim||''}"></label>
+      <button class="btn pri" id="bSit">Gravar situação</button></div>`
+      :`<p>${tagSit(p)} ${p.afastIni?'Afastado de '+dBr(p.afastIni)+' a '+dBr(p.afastFim):''}</p>`}
+    <div class="sec">1º semestre</div>
+    <p style="font-size:12.5px">${s1?`Medalha <span class="tag t-${s1.medDes}">${s1.medDes}</span> · PLR paga ${podePlr()?brl(s1.total):'—'}`:'Não participou da PLR do 1º semestre.'} ${h1&&h1.fbFeito?'· Feedback em '+esc(h1.fbData||'—'):'· sem feedback registrado no 1º semestre'}</p>
+  </div>`;
+  $('#ov').classList.add('on');
+  const sitUi = () => { const s=$('#stS'); if(!s) return; $('#stDw').classList.toggle('hide', s.value!=='Desligado'); $('#stAw1').classList.toggle('hide', s.value!=='Afastado'); $('#stAw2').classList.toggle('hide', s.value!=='Afastado'); };
+  if($('#stS')){ $('#stS').onchange = sitUi; sitUi(); }
+  if($('#bSit')) $('#bSit').onclick = async () => {
+    const s = $('#stS').value, box = $('#bSit').closest('.frm'); box.classList.add('saving');
+    try{
+      const c = await rpc('pessoa_set_situacao',{p_id:id, p_situacao:s, p_deslig:s==='Desligado'?($('#stD').value||null):null,
+        p_afast_ini:s==='Afastado'?($('#stA1').value||null):null, p_afast_fim:s==='Afastado'?($('#stA2').value||null):null});
+      aplicarCiclo(c);
+      Object.assign(p, {situacao:s, desligEm:s==='Desligado'?$('#stD').value:null, afastIni:s==='Afastado'?$('#stA1').value:null, afastFim:s==='Afastado'?($('#stA2').value||null):null});
+      toast('Situação gravada · meses recalculados'); renderTudo(); abrirPessoa(id);
+    }catch(e){ toast('Não gravou: '+e.message); box.classList.remove('saving'); }
+  };
+  if($('#mdFb')){
+    const t = $('#mdFb');
+    t.oninput = () => { t.classList.remove('ok','erro'); $('#fbst-md').textContent = 'não salvo · grava ao sair do campo'; };
+    t.onchange = async () => {
+      $('#fbst-md').textContent = 'gravando…';
+      try{ aplicarCiclo(await rpc('plr_set_feedback',{p_ciclo:CICLO, p_id:id, p_texto:t.value})); t.classList.add('ok'); $('#fbst-md').innerHTML = fbStatus(s2De(id)) || 'feedback apagado'; renderS2(); }
+      catch(e){ t.classList.add('erro'); $('#fbst-md').textContent = 'Não gravou: '+e.message; }
+    };
+  }
+  if($('#bFx')) $('#bFx').onclick = () => gravar($('#bFx'), 'plr_set_faixa', {p_ciclo:CICLO, p_id:id, p_bronze:+$('#fxB').value, p_prata:+$('#fxP').value, p_ouro:+$('#fxO').value}, 'Faixa gravada');
+}
+
+/* ====================== modal de lista (drill) ====================== */
+let LISTA = null;
+function abrirLista(titulo, sub, cols, linhas){
+  PESSOA_ABERTA = null;
+  LISTA = {titulo, sub, cols, linhas, busca:'', sk:null, sd:1};
+  desenharLista(); $('#ov').classList.add('on');
+}
+function desenharLista(){
+  const L = LISTA; let rows = L.linhas.filter(r => !L.busca || norm(r.map(c=>c.t!=null?c.t:c.v).join(' ')).includes(norm(L.busca)));
+  if(L.sk!=null) rows = rows.slice().sort((a,b)=>{ const x=a[L.sk].v, y=b[L.sk].v; return (x>y?1:x<y?-1:0)*L.sd; });
+  const mostra = rows.slice(0,4000);
+  const sNum = L.cols.map((c,i)=>c.num?soma(rows.map(r=>r[i].v)):null);
+  $('#mdl').innerHTML = `<div class="mh"><div><h2>${esc(L.titulo)}</h2><p>${esc(L.sub)}</p></div><button class="x" data-fechar>×</button></div>
+  <div class="mb"><input type="text" id="lBusca" placeholder="Buscar…" value="${esc(L.busca)}" style="border:1px solid var(--line);border-radius:4px;padding:6px 9px;width:260px;margin-bottom:10px">
+  <div class="tw" style="max-height:55vh"><table><thead><tr>${L.cols.map((c,i)=>`<th data-i="${i}" class="${c.num?'n':''}">${esc(c.n)}${L.sk===i?(L.sd>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead>
+  <tbody>${mostra.map(r=>`<tr class="row" ${r.id?`data-pid="${r.id}"`:''}>${r.map((c,i)=>`<td class="${L.cols[i].num?'n mono':''}">${c.h!=null?c.h:esc(c.t!=null?c.t:c.v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${rows.length>4000?'<p style="margin-top:6px;color:var(--ink3)">Mostrando as primeiras 4.000 linhas. Use a busca ou o CSV.</p>':''}</div>
+  <div class="mf"><span>${rows.length} registros${sNum.some(x=>x!=null)?' · '+L.cols.map((c,i)=>c.num&&c.money?c.n+' '+brl(sNum[i]):'').filter(Boolean).join(' · '):''}</span><button class="btn" id="lCsv">Exportar CSV</button></div>`;
+  $('#lBusca').oninput = e => { L.busca = e.target.value; const pos=e.target.selectionStart; desenharLista(); const i=$('#lBusca'); i.focus(); i.setSelectionRange(pos,pos); };
+  $('#mdl').querySelectorAll('th[data-i]').forEach(th => th.onclick = () => { const i=+th.dataset.i; L.sd = L.sk===i ? -L.sd : 1; L.sk=i; desenharLista(); });
+  $('#mdl').querySelectorAll('tr[data-pid]').forEach(tr => tr.onclick = () => abrirPessoa(+tr.dataset.pid));
+  $('#lCsv').onclick = () => csv(L.titulo, L.cols.map(c=>c.n), rows.map(r=>r.map(c=>c.v)));
+}
+function linhaLista(r){
+  const row = [{v:r.p.nome, h:`<b>${esc(r.p.nome)}</b>`},{v:r.p.cargo},{v:SETOR_NOME[r.p.setor]||r.p.setor},{v:r.p.situacao, h:tagSit(r.p)},
+    {v:r.mConta},{v:r.pend},{v:r.tDes, t:brl(r.tDes)},{v:r.tRede, t:brl(r.tRede)},{v:r.total, t:brl(r.total)}];
+  row.id = r.p.id; return row;
+}
+const COLS_L = [{n:'Colaborador'},{n:'Cargo'},{n:'Setor'},{n:'Situação'},{n:'Meses que contam',num:1},{n:'Meses sem medalha',num:1},{n:'Desempenho',num:1,money:1},{n:'Rede',num:1,money:1},{n:'Total',num:1,money:1}];
+function drillS2(k, L){
+  const map = {todos:['Colaboradores','Todos do filtro atual',()=>true], desl:['Desligados','Situação = Desligado',r=>r.p.situacao==='Desligado'],
+    pend:['Meses sem medalha','Colaboradores com mês que conta e sem medalha lançada',r=>r.pend>0],
+    des:['Desempenho (40%)','Colaboradores com valor de Desempenho',r=>r.tDes>0], rede:['Rede (60%)','Colaboradores com valor de Rede',r=>r.tRede>0], total:['Total da PLR','Todos do filtro, com o total do semestre',()=>true]}[k];
+  abrirLista(map[0]+' · 2º semestre', map[1], COLS_L, L.filter(map[2]).map(linhaLista));
+}
+function drillMes(i, L){
+  const m = MESES_S2[i];
+  abrirLista('PLR de '+m+'/2026', 'Valor do mês por colaborador · Desempenho 40% + Rede 60%',
+    [{n:'Colaborador'},{n:'Cargo'},{n:'Situação'},{n:'Conta?'},{n:'Medalha'},{n:'Desempenho',num:1,money:1},{n:'Rede',num:1,money:1},{n:'Total mês',num:1,money:1}],
+    L.map(r=>{ const row=[{v:r.p.nome,h:`<b>${esc(r.p.nome)}</b>`},{v:r.p.cargo},{v:r.p.situacao,h:tagSit(r.p)},{v:r.x.conta[i]?'sim':'não'},{v:r.x.medMes[i]||'—'},
+      {v:+r.x.des[i],t:brl(r.x.des[i])},{v:+r.x.rede[i],t:brl(r.x.rede[i])},{v:+r.x.des[i]+ +r.x.rede[i],t:brl(+r.x.des[i]+ +r.x.rede[i])}]; row.id=r.p.id; return row; }));
+}
+function drillMed(m, L){
+  const rows = [];
+  L.forEach(r => MESES_S2.forEach((mes,i) => { if(!r.x.conta[i]) return;
+    if(m==='pend' ? !r.x.medMes[i] : r.x.medMes[i]===m){ const row=[{v:r.p.nome,h:`<b>${esc(r.p.nome)}</b>`},{v:mes},{v:r.p.cargo},{v:r.x.medMes[i]||'—'},{v:+r.x.des[i],t:brl(r.x.des[i])}]; row.id=r.p.id; rows.push(row); } }));
+  abrirLista(m==='pend'?'Meses sem medalha':'Medalhas '+m, 'Um registro por colaborador e mês que conta', [{n:'Colaborador'},{n:'Mês'},{n:'Cargo'},{n:'Medalha'},{n:'Desempenho',num:1,money:1}], rows);
+}
+
+/* ====================== render: Feedback 1º semestre ====================== */
+const vCls = s => s ? 'v'+(V[s]||2) : '';
+function renderFb(){
+  const v = $('#v-fb');
+  const L = PESSOAS.filter(passa).sort((a,b)=>a.nome.localeCompare(b.nome));
+  const comH = L.filter(p => (p.hist||{})['2026-S1']);
+  const feitos = comH.filter(p => p.hist['2026-S1'].fbFeito);
+  const medias = NB_CRIT.map(([k,n]) => { const vs = comH.map(p=>p.hist['2026-S1'].nb&&V[p.hist['2026-S1'].nb[k]]).filter(Boolean); return [n, vs.length?soma(vs)/vs.length:null]; });
+  v.innerHTML = `
+  <div class="sec">Histórico do 1º semestre 2026 · ciclo fechado · ${L.length} colaboradores no filtro</div>
+  <div class="clusters"><div class="cluster"><h4>Feedback <span>${feitos.length} de ${comH.length} registrados</span></h4><div class="kpis">
+    <div class="kpi" data-k="aval"><div class="l">Avaliados no 1º semestre</div><div class="v">${comH.length}</div><div class="s">${L.length-comH.length} entraram depois ou não participaram</div></div>
+    <div class="kpi" data-k="feito" style="border-top-color:var(--ok)"><div class="l">Feedback registrado</div><div class="v">${feitos.length}</div><div class="s">${pct(comH.length?feitos.length/comH.length:0)} dos avaliados</div></div>
+    <div class="kpi" data-k="sem" style="border-top-color:var(--late)"><div class="l">Sem feedback</div><div class="v">${comH.length-feitos.length}</div><div class="s">avaliados sem conversa registrada</div></div>
+  </div></div>
+  <div class="cluster"><h4>Média das notas operacionais <span>escala 1 Baixo · 4 Ótimo</span></h4>
+    ${medias.map(([n,m])=>`<div class="bar"><div class="lb">${n}</div><div class="tr"><div class="fl" style="width:${m?100*m/4:0}%">${m?m.toLocaleString('pt-BR',{maximumFractionDigits:2}):''}</div></div><div class="vv">${m?m.toLocaleString('pt-BR',{maximumFractionDigits:2})+' de 4':'—'}</div></div>`).join('')}
+  </div></div>
+  <div class="sec">Feedback por colaborador</div>
+  <div class="fb">${L.map(cardFb).join('') || '<div class="aviso">Nenhum colaborador no filtro.</div>'}</div>`;
+  v.querySelectorAll('.kpi').forEach(k => k.onclick = () => {
+    const f = {aval:p=>(p.hist||{})['2026-S1'], feito:p=>((p.hist||{})['2026-S1']||{}).fbFeito, sem:p=>(p.hist||{})['2026-S1'] && !p.hist['2026-S1'].fbFeito}[k.dataset.k];
+    abrirLista('Feedback 1º semestre', k.querySelector('.l').textContent, [{n:'Colaborador'},{n:'Cargo'},{n:'Setor'},{n:'Data do feedback'},{n:'Registrado por'}],
+      L.filter(f).map(p=>{ const h=p.hist['2026-S1']; const r=[{v:p.nome,h:`<b>${esc(p.nome)}</b>`},{v:p.cargo},{v:SETOR_NOME[p.setor]||p.setor},{v:h.fbData||'—'},{v:h.fbPor||h.modPor||'—'}]; r.id=p.id; return r; }));
+  });
+  v.querySelectorAll('[data-pessoa]').forEach(e => e.onclick = () => abrirPessoa(+e.dataset.pessoa));
+}
+function cardFb(p){
+  const h = (p.hist||{})['2026-S1'], s1 = S1[p.id];
+  const txt = (k, t) => `<div class="txt"><div class="k">${k}</div><p class="${t?'':'vazio'}">${t?esc(t):'não registrado'}</p></div>`;
+  let corpo;
+  if(!h){ corpo = `<p class="txt"><span class="vazio" style="color:var(--ink3);font-style:italic">Não avaliado no 1º semestre (admissão ${dBr(p.adm)}).</span></p>`; }
+  else {
+    const gt = h.gt && GT_CRIT.some(([k])=>h.gt[k]);
+    corpo = (gt
+      ? `<div class="crit g5">${GT_CRIT.map(([k,n])=>`<div><div class="k">${n}</div><div class="vl ${vCls(h.gt[k])}">${esc(h.gt[k]||'—')}</div></div>`).join('')}</div>`
+      : h.nb ? `<div class="crit">${NB_CRIT.map(([k,n])=>`<div><div class="k">${n}</div><div class="vl ${vCls(h.nb[k])}">${esc(h.nb[k]||'—')}</div></div>`).join('')}</div>` : '')
+    + (h.pot && POT_CRIT.some(([k])=>h.pot[k]) ? `<div class="crit" style="grid-template-columns:repeat(4,1fr)">${POT_CRIT.map(([k,n])=>`<div><div class="k">${n}</div><div class="vl ${vCls(h.pot[k])}">${esc(h.pot[k]||'—')}</div></div>`).join('')}<div><div class="k">Trilha</div><div class="vl">${esc(TRILHA[h.pot.trilha]||'—')}</div></div></div>` : '')
+    + txt('Evidências do gestor', h.ev)
+    + (gt ? txt('Devolutiva de liderança', h.gt.ev) : '')
+    + txt('Retorno do colaborador', h.fbColab && !/^s\/?n$/i.test(h.fbColab.trim()) ? h.fbColab : (h.fbColab ? 'Sem comentário (“'+h.fbColab.trim()+'”)' : null))
+    + (h.respJust ? txt('Justificativa de responsabilidade', h.respJust) : '');
+  }
+  const status = !h ? '<span class="tag t-pend">não avaliado</span>' : h.fbFeito ? `<span class="tag t-Efetivo">feedback ${esc(h.fbData||'')}</span>` : '<span class="tag t-Desligado">sem feedback</span>';
+  return `<div class="card fbc"><div class="top"><div class="who" data-pessoa="${p.id}">${avatar(p)}</div><div class="inf"><div class="nm">${esc(p.nome)}</div>
+    <div style="font-size:11.5px;color:var(--ink2)">${esc(p.cargo)} · ${esc(SETOR_NOME[p.setor]||p.setor)} · admissão ${dBr(p.adm)}</div><div style="margin-top:3px">${tagSit(p)} ${status}</div></div>
+    <div class="rt">${s1?`Medalha S1 <span class="tag t-${s1.medDes}">${s1.medDes}</span>${podePlr()?'<br>PLR S1 <b>'+brl(s1.total)+'</b>':''}`:''}${h&&(h.fbPor||h.modPor)?'<br>por '+esc((h.fbPor||h.modPor).split('@')[0]):''}</div></div>${corpo}</div>`;
+}
+
+/* ====================== render: PLR 1º semestre (fechado) ====================== */
+function renderS1(){
+  const v = $('#v-s1');
+  if(!podePlr()){ v.innerHTML = '<div class="aviso">Seu perfil não tem acesso aos valores de PLR.</div>'; return; }
+  const L = PESSOAS.filter(passa).filter(p=>S1[p.id]).map(p => { const x=S1[p.id], tDes=soma(x.des), tRede=soma(x.rede), teto=6*(+x.medVal.Ouro||0), sal=SAL[p.id];
+    return {p, x, tDes, tRede, total:tDes+tRede, mDes:x.des.filter(v=>v>0).length, teto, sal, pSal:sal?(tDes+tRede)/sal:null, pTeto:teto?(tDes+tRede)/teto:0}; });
+  const ord = SORT.s1, get = {nome:r=>r.p.nome, cargo:r=>r.p.cargo, sal:r=>r.sal||0, med:r=>r.x.medDes, vm:r=>+r.x.medVal[r.x.medDes], mDes:r=>r.mDes, tDes:r=>r.tDes, tRede:r=>r.tRede, total:r=>r.total, pSal:r=>r.pSal||0, pTeto:r=>r.pTeto};
+  L.sort((a,b)=>{ const x=get[ord.k](a), y=get[ord.k](b); return (x>y?1:x<y?-1:0)*ord.d; });
+  const T = k => soma(L.map(r=>r[k]));
+  const c1 = (PC && PC.ciclos['2026-S1']) || {};
+  v.innerHTML = `<div class="sec">1º semestre 2026 · fechado em ${dBr(c1.fechadoEm)} · somente consulta</div>
+  <div class="kpis"><div class="kpi"><div class="l">Colaboradores</div><div class="v">${L.length}</div><div class="s">no filtro atual</div></div>
+  <div class="kpi"><div class="l">Desempenho · 40%</div><div class="v m">${brl(T('tDes'))}</div><div class="s">medalha única aplicada aos meses</div></div>
+  <div class="kpi" style="border-top-color:var(--nf)"><div class="l">Rede · 60%</div><div class="v m">${brl(T('tRede'))}</div><div class="s">${pct(T('total')?T('tRede')/T('total'):0)} do total</div></div>
+  <div class="kpi" style="border-top-color:var(--ok)"><div class="l">Total 1º semestre</div><div class="v m">${brl(T('total'))}</div><div class="s">quadro completo: ${brl(c1.total)}</div></div></div>
+  <div class="sec">Memória de cálculo por colaborador · 1º semestre</div>
+  <div class="card"><div class="tw"><table id="tS1"><thead><tr><th data-s="nome">Colaborador</th><th data-s="cargo">Cargo</th>${verSal()?'<th data-s="sal" class="n">Salário</th>':''}<th data-s="med">Medalha</th>
+  <th data-s="vm" class="n">Valor medalha/mês</th><th class="n">Des/mês (40%)</th><th data-s="mDes" class="n">Meses Des</th><th data-s="tDes" class="n">Total Des</th><th data-s="tRede" class="n">Total Rede</th><th data-s="total" class="n">Total 1ºS</th>${verSal()?'<th data-s="pSal" class="n">% salário</th>':''}<th data-s="pTeto" class="n">% do teto</th></tr></thead><tbody>
+  ${L.map(r=>`<tr class="row"><td><div class="who" data-pessoa="${r.p.id}">${avatar(r.p)}<div class="nm">${esc(r.p.nome)}</div></div></td><td style="color:var(--ink2);font-size:12px">${esc(r.p.cargo)}</td>
+  ${verSal()?`<td class="n mono">${r.sal?brl(r.sal):'—'}</td>`:''}<td><span class="tag t-${r.x.medDes}">${r.x.medDes}</span></td><td class="n mono">${brl(r.x.medVal[r.x.medDes])}</td><td class="n mono">${brl(0.4*r.x.medVal[r.x.medDes])}</td>
+  <td class="n mono">${r.mDes}</td><td class="n mono">${brl(r.tDes)}</td><td class="n mono">${brl(r.tRede)}</td><td class="n mono"><b>${brl(r.total)}</b></td>${verSal()?`<td class="n mono">${r.pSal==null?'—':pct(r.pSal)}</td>`:''}<td class="n mono">${pct(r.pTeto)}</td></tr>`).join('')}
+  </tbody></table></div></div>`;
+  v.querySelectorAll('#tS1 th[data-s]').forEach(th => th.onclick = () => { const k=th.dataset.s; SORT.s1 = {k, d: SORT.s1.k===k ? -SORT.s1.d : 1}; renderS1(); });
+  v.querySelectorAll('[data-pessoa]').forEach(e => e.onclick = () => abrirPessoa(+e.dataset.pessoa));
+}
+
+/* ====================== CSV ====================== */
+function csv(nome, cab, linhas){
+  const f = v => { if(typeof v==='number') return String(Math.round(v*100)/100).replace('.',','); const s=v==null?'':String(v); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+  const txt = '\ufeff' + [cab, ...linhas].map(l=>l.map(f).join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));
+  a.download = nome.replace(/[^\w\-º ]+/g,'').replace(/\s+/g,'_') + '.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+function csvAba(){
+  const L = PESSOAS.filter(passa);
+  if(TAB==='s2' && S2) csv('PLR_2026-S2', ['Matrícula','Colaborador','Cargo','Setor','Situação','Desligado em','Bronze','Prata','Ouro',...MESES_S2.map(m=>'Medalha '+m),...MESES_S2.map(m=>'Conta '+m),...MESES_S2.map(m=>'Des '+m),...MESES_S2.map(m=>'Rede '+m),'Total Des','Total Rede','Total 2ºS','Feedback PLR 2º semestre','Feedback por','Feedback em'],
+    L.map(p=>{ const r=linhaS2(p); return [p.matricula,p.nome,p.cargo,p.setor,p.situacao,dBr(p.desligEm),+r.x.medVal.Bronze,+r.x.medVal.Prata,+r.x.medVal.Ouro,...r.x.medMes.map(m=>m||''),...r.x.conta.map(c=>c?'sim':'não'),...r.x.des.map(Number),...r.x.rede.map(Number),r.tDes,r.tRede,r.total,r.x.feedback||'',r.x.feedbackPor||'',r.x.feedbackEm||'']; }));
+  else if(TAB==='fb') csv('Feedback_2026-S1', ['Matrícula','Colaborador','Cargo','Setor','Situação','Feedback','Data','Execução','Perfil técnico','Colaboração','Responsabilidade','Evidências do gestor','Retorno do colaborador'],
+    L.map(p=>{ const h=(p.hist||{})['2026-S1']||{}; const nb=h.nb||{}; return [p.matricula,p.nome,p.cargo,p.setor,p.situacao,h.fbFeito?'sim':'não',h.fbData||'',nb.exec||'',nb.tec||'',nb.colab||'',nb.resp||'',h.ev||(h.gt&&h.gt.ev)||'',h.fbColab||'']; }));
+  else if(TAB==='s1') csv('PLR_2026-S1', ['Matrícula','Colaborador','Cargo','Medalha','Valor medalha',...MESES_S1.map(m=>'Des '+m),...MESES_S1.map(m=>'Rede '+m),'Total'],
+    L.filter(p=>S1[p.id]).map(p=>{ const x=S1[p.id]; return [p.matricula,p.nome,p.cargo,x.medDes,+x.medVal[x.medDes],...x.des,...x.rede,+x.total]; }));
+}
+
+/* ====================== navegação ====================== */
+function renderMeta(){
+  $('#meta').innerHTML = `<b>${esc(PERFIL.nome)}</b> · ${esc(PERFIL.papel)}${editaPlr()?' · edita PLR':podePlr()?' · consulta PLR':''}<button class="btn ghost" id="bSair">Sair</button><br>
+    Base: Supabase · NineBox Logística · atualizado ${ATUALIZADO?new Date(ATUALIZADO).toLocaleString('pt-BR'):'—'} · ${PESSOAS.length} colaboradores`;
+  $('#bSair').onclick = sair;
+}
+function renderTudo(manterAberto){
+  montarFiltros(manterAberto);
+  ['s2','fb','s1'].forEach(t => $('#v-'+t).classList.toggle('hide', t!==TAB));
+  if(TAB==='s2') renderS2(); else if(TAB==='fb') renderFb(); else renderS1();
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  TAB = b.dataset.tab; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===b));
+  window.scrollTo(0,0); renderTudo();
+});
+$('#fBusca').oninput = e => { F.busca = e.target.value; renderTudo(); };
+$('#bLimpar').onclick = () => { F.busca=''; $('#fBusca').value=''; ['setor','sit','med','fb'].forEach(k=>F[k].clear()); renderTudo(); };
+$('#bCsv').onclick = csvAba;
+$('#ov').onclick = e => { if(e.target.id==='ov' || e.target.hasAttribute('data-fechar')){ $('#ov').classList.remove('on'); PESSOA_ABERTA=null; } };
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ $('#ov').classList.remove('on'); PESSOA_ABERTA=null; } });
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]'), tip = $('#tip');
+  if(!t){ tip.style.display='none'; return; }
+  tip.textContent = t.dataset.tip; tip.style.display='block';
+  tip.style.left = Math.min(e.clientX+14, innerWidth-330)+'px'; tip.style.top = (e.clientY+14)+'px';
+});
+
+/* ====================== entrada ====================== */
+async function iniciar(){
+  try{
+    if(EMBED) await token();
+    const uid = SES.uid;
+    const pf = await api('perfil?select=nome,papel,setores,ver_salario,ver_plr,pode_editar&user_id=eq.'+encodeURIComponent(uid));
+    if(!pf || !pf.length) throw new Error('Seu acesso existe, mas não tem perfil no sistema.');
+    PERFIL = pf[0];
+    await carregar();
+    $('#login').classList.add('hide'); $('#main').classList.remove('hide'); $('#tabs').classList.remove('hide');
+    if(!podePlr()){ TAB='fb'; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x.dataset.tab==='fb')); }
+    renderMeta(); renderTudo();
+  }catch(e){
+    $('#lErr').textContent = e.message; $('#login').classList.remove('hide'); $('#main').classList.add('hide');
+    if(/expirad|JWT/i.test(e.message)) { sessionStorage.removeItem(SES_KEY); SES=null; }
+  }
+}
+$('#fLogin').onsubmit = async e => {
+  e.preventDefault(); $('#lErr').textContent='';
+  try{ await auth('password',{email:$('#lEmail').value.trim(), password:$('#lSenha').value}); await iniciar(); }
+  catch(err){ $('#lErr').textContent = /invalid/i.test(err.message) ? 'E-mail ou senha incorretos.' : err.message; }
+};
+if(EMBED){
+  document.body.classList.add('embed');
+  const st = $('#subtabs'); document.querySelectorAll('#tabs .tab').forEach(b => st.appendChild(b));
+  $('#login').innerHTML = '<h2>PLR 2º semestre</h2><p>Carregando com o login do Nine Box…</p><div class="err" id="lErr"></div>';
+  window.recarregarPlr = async () => { try{ await carregar(); renderMeta(); renderTudo(); }catch(e){ toast('Não atualizou: '+e.message); } };
+  iniciar();
+} else if(SES) iniciar();
+</script>
+</body>
+</html>
